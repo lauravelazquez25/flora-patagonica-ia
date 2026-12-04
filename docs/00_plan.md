@@ -12,6 +12,8 @@ El plan completo, con las alternativas que discutimos y sus argumentos, está re
 | 2026-12-04 | Fotos de iNaturalist vía GBIF, Argentina y Chile, latitud -56 a -37 | Fuente abierta, identificaciones verificadas, licencias claras |
 | 2026-12-04 | Google Colab + Keras/TensorFlow | Sin instalación, GPU gratis, camino directo a una app móvil |
 | 2026-12-04 | División por observación, no por foto | Evita fuga de datos entre entrenamiento y prueba |
+| 2026-12-04 | **La app será siempre gratuita y sin fines de lucro** | El 78 % de las fotos (8.263 de 10.536) tiene licencia CC no comercial; un uso comercial dejaría ~150 fotos por especie |
+| 2026-12-04 | Excluir las 22 fotos con licencia BY-NC-ND; mantener las BY-SA (atribuidas) | No está claro si un modelo entrenado cuenta como obra derivada; ND es la más restrictiva y su costo es mínimo |
 
 ## Riesgos identificados
 
