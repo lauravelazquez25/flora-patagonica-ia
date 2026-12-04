@@ -1,0 +1,13 @@
+# Las fotos no se suben: pesan mucho y pertenecen a sus autores
+fotos/
+*.jpg
+*.jpeg
+*.png
+# Modelos entrenados (se publican aparte si hace falta)
+*.keras
+*.h5
+*.tflite
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/

@@ -1,0 +1,50 @@
+# 🌿 Flora Patagónica IA
+
+Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usando redes neuronales y *transfer learning*.
+
+> **Estado:** en desarrollo · Etapa 1 (datos)
+
+## ¿Por qué este proyecto?
+
+Ya existen apps que reconocen plantas, como iNaturalist o Pl@ntNet. Este proyecto busca algo distinto:
+
+- **Funcionar sin señal**, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
+- **Dar información local:** nombre común regional, usos tradicionales y si la planta es nativa o invasora.
+- **Aprender**, documentando cada paso para que cualquiera pueda reproducirlo.
+
+## Especies de la primera versión
+
+15 especies de bosque andino y estepa, incluidas dos invasoras (rosa mosqueta y retama). La lista completa está en [`data/especies.csv`](data/especies.csv).
+
+## Hoja de ruta
+
+| Etapa | Contenido | Estado |
+|---|---|---|
+| 1. Datos | Descarga de fotos desde GBIF/iNaturalist, licencias, división de conjuntos | 🟡 En curso |
+| 2. Modelo base | Transfer learning con una red preentrenada (Keras) | ⚪ |
+| 3. Evaluación | Matriz de confusión, top-3, umbral de "no estoy segura" | ⚪ |
+| 4. Mejoras | Aumento de datos, ajuste fino | ⚪ |
+| 5. Aplicación | Prototipo web y luego app móvil sin conexión | ⚪ |
+
+## Estructura del repositorio
+
+```
+├── data/         listas de especies y créditos de las fotos (no las fotos)
+├── docs/         plan y bitácora de aprendizaje por etapa
+├── notebooks/    un notebook por etapa, explicado paso a paso
+├── src/          código reutilizable
+└── app/          prototipo de la aplicación
+```
+
+## Cómo empezar
+
+1. Abrí [`notebooks/01_datos.ipynb`](notebooks/01_datos.ipynb) en [Google Colab](https://colab.research.google.com) (Archivo → Abrir cuaderno → GitHub).
+2. Seguí las celdas en orden. Las fotos se guardan en tu Google Drive.
+
+## Datos y créditos
+
+Las fotos provienen de observaciones de [iNaturalist](https://www.inaturalist.org) con grado de investigación, obtenidas a través de [GBIF](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7). Cada foto conserva la licencia elegida por su autor (CC0, CC BY o CC BY-NC); los créditos individuales están en `data/fotos.csv`. Las fotos no se redistribuyen en este repositorio.
+
+## Licencia
+
+El código se publica bajo licencia [MIT](LICENSE). Las fotos mantienen la licencia de sus autores.
