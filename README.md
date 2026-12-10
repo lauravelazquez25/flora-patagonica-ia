@@ -2,7 +2,7 @@
 
 Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usando redes neuronales y *transfer learning*.
 
-> **Estado:** en desarrollo · Etapa 4B (respuesta por género)
+> **Estado:** en desarrollo · Etapa 5 (prototipo web)
 
 ## ¿Por qué este proyecto?
 
@@ -24,8 +24,8 @@ Ya existen apps que reconocen plantas, como iNaturalist o Pl@ntNet. Este proyect
 | 2. Modelo base | Transfer learning con EfficientNetV2-B0 (Keras), aumento de datos, ajuste fino | ✅ ~74 % en validación |
 | 3. Evaluación | Matriz de confusión, top-3, umbral de "no estoy segura" | ✅ Diagnóstico: Nothofagus y "imán" coihue |
 | 4. Mejoras | Experimentos: más fotos y más resolución (300 px) | ✅ 82,3 % en prueba (antes 77,7 %) |
-| 4B. Respuesta | Especie, género (*Nothofagus*, *Berberis*) o "no estoy segura" | 🟡 Notebook listo |
-| 5. Aplicación | Prototipo web y luego app móvil sin conexión | ⚪ |
+| 4B. Respuesta | Especie, género (*Nothofagus*, *Berberis*) o "no estoy segura" | ✅ 76 % de respuestas útiles y correctas (antes 71,6 %) |
+| 5. Aplicación | Prototipo web con Gradio (`app/app.py`), luego app móvil sin conexión | 🟡 Prototipo web listo |
 
 ## Estructura del repositorio
 
