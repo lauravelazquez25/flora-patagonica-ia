@@ -59,19 +59,20 @@ def cargar_tabla(ruta_csv: Path, fotos_drive: Path, fotos_local: Path, clases: l
     return fotos.reset_index(drop=True)
 
 
-def leer_foto(ruta, etiqueta=0):
+def leer_foto(ruta, etiqueta=0, tamano=TAMANO):
     import tensorflow as tf
     datos = tf.io.read_file(ruta)
     img = tf.io.decode_image(datos, channels=3, expand_animations=False)
-    img = tf.image.resize(img, TAMANO)
+    img = tf.image.resize(img, tamano)
     return img, etiqueta
 
 
-def armar_dataset(tabla: pd.DataFrame, mezclar: bool = False):
+def armar_dataset(tabla: pd.DataFrame, mezclar: bool = False, tamano=TAMANO):
     """Dataset de TensorFlow por lotes. Sin mezclar, respeta el orden de la tabla
     (importante para emparejar predicciones con filas)."""
     import tensorflow as tf
     ds = tf.data.Dataset.from_tensor_slices((tabla['archivo'].values, tabla['etiqueta'].values))
     if mezclar:
         ds = ds.shuffle(len(tabla), seed=42)
-    return ds.map(leer_foto, num_parallel_calls=tf.data.AUTOTUNE).batch(LOTE).prefetch(tf.data.AUTOTUNE)
+    return (ds.map(lambda r, e: leer_foto(r, e, tamano), num_parallel_calls=tf.data.AUTOTUNE)
+              .batch(LOTE).prefetch(tf.data.AUTOTUNE))
