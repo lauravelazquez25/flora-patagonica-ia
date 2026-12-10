@@ -15,6 +15,10 @@ GRUPOS = {
     'Berberis (calafate o michay)': ['Calafate', 'Michay'],
 }
 
+# Clase especial (notebook 08): fotos de muchas especies que NO están en la
+# lista. Si el modelo la elige, la app responde "no la conozco".
+OTRA = 'Otra planta'
+
 
 def responder(prob: np.ndarray, clases: list[str], umbral_especie: float,
               umbral_grupo: float, grupos: dict = GRUPOS) -> dict:
@@ -24,10 +28,17 @@ def responder(prob: np.ndarray, clases: list[str], umbral_especie: float,
     2. Si no, pero la especie más probable pertenece a un grupo y la suma de
        las probabilidades de ese grupo supera `umbral_grupo` → nombra el grupo.
     3. Si tampoco → "no estoy segura" y muestra las 3 más probables.
+
+    Con un modelo que tiene la clase `OTRA` (notebook 08): si "otra planta"
+    es la más probable, responde "no la conozco", sin mirar umbrales. Nombrar
+    una especie cuando el modelo cree que es otra cosa sería peor que callar.
     """
     orden = np.argsort(prob)[::-1]
     mejor = clases[orden[0]]
     top3 = [(clases[i], float(prob[i])) for i in orden[:3]]
+
+    if mejor == OTRA:
+        return {'nivel': 'otra', 'respuesta': 'No la conozco', 'confianza': float(prob[orden[0]]), 'top3': top3}
 
     if prob[orden[0]] >= umbral_especie:
         return {'nivel': 'especie', 'respuesta': mejor, 'confianza': float(prob[orden[0]]), 'top3': top3}
@@ -47,8 +58,10 @@ def evaluar_regla(prob: np.ndarray, etiquetas, clases: list[str], umbral_especie
     """Aplica la regla a muchas fotos y resume qué tan bien responde.
 
     Una respuesta de grupo es "correcta" si la especie real está en el grupo.
+    Pensada para fotos de especies de la lista: "no la conozco" cuenta como
+    una respuesta no útil, igual que "no estoy segura".
     """
-    n = {'especie': 0, 'grupo': 0, 'no_se': 0}
+    n = {'especie': 0, 'grupo': 0, 'no_se': 0, 'otra': 0}
     aciertos = {'especie': 0, 'grupo': 0}
     top3_no_se = 0
     for p, e in zip(prob, etiquetas):
@@ -59,13 +72,14 @@ def evaluar_regla(prob: np.ndarray, etiquetas, clases: list[str], umbral_especie
             aciertos['especie'] += r['respuesta'] == real
         elif r['nivel'] == 'grupo':
             aciertos['grupo'] += real in r['miembros']
-        else:
+        elif r['nivel'] == 'no_se':
             top3_no_se += real in [c for c, _ in r['top3']]
     total = len(etiquetas)
     return {
         'responde especie': n['especie'] / total,
         'responde grupo': n['grupo'] / total,
         'no estoy segura': n['no_se'] / total,
+        'no la conozco': n['otra'] / total,
         'acierto especie': aciertos['especie'] / n['especie'] if n['especie'] else float('nan'),
         'acierto grupo': aciertos['grupo'] / n['grupo'] if n['grupo'] else float('nan'),
         'top-3 cuando duda': top3_no_se / n['no_se'] if n['no_se'] else float('nan'),
