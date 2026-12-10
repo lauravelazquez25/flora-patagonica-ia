@@ -39,3 +39,11 @@
 1. ¿Las respuestas se entienden sin saber de ML? ¿Qué texto cambiaría?
 2. Después de probar plantas fuera de la lista: ¿la app necesita una clase "otra cosa" antes de la versión móvil?
 3. ¿A quién le mostraría el prototipo primero, y qué le preguntaría?
+
+## Plantas fuera de la lista, medido (`notebooks/07_fuera_de_lista.ipynb`)
+
+- Falsas alarmas en total (nombra especie o grupo): __ %
+- Especie de afuera que más confunde, y con cuál: 
+- ¿Alguna nativa recibió "invasora"? ¿Cuántas veces?: 
+- Confianza ≥ 0,90: prueba __ % · fuera de la lista __ %
+- Camino elegido (regla actual / subir umbral / clase "otra planta") y por qué:
