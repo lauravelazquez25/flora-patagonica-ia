@@ -11,8 +11,37 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 API = "https://api.gbif.org/v1"
+
+
+def _crear_sesion() -> requests.Session:
+    """Sesión HTTP que reintenta sola cuando el servidor dice "esperá".
+
+    - 429 (Too Many Requests): GBIF nos pide bajar el ritmo. En Colab pasa
+      aunque hagamos pocos pedidos, porque muchas personas comparten las
+      mismas direcciones IP de Google.
+    - 500/502/503/504: fallas temporales del servidor.
+
+    Espera exponencial: 2, 4, 8, 16... segundos (hasta 2 minutos), y si el
+    servidor manda el encabezado Retry-After, respeta ese tiempo.
+    """
+    reintentos = Retry(
+        total=8,
+        backoff_factor=2,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET"],
+        respect_retry_after_header=True,
+    )
+    sesion = requests.Session()
+    sesion.mount("https://", HTTPAdapter(max_retries=reintentos))
+    sesion.headers["User-Agent"] = "flora-patagonica-ia (proyecto educativo)"
+    return sesion
+
+
+SESION = _crear_sesion()
 
 # Dataset de GBIF que contiene las observaciones de iNaturalist con
 # "grado de investigación" (la identificación fue confirmada por la comunidad).
@@ -32,7 +61,7 @@ def buscar_especie(nombre_cientifico: str) -> dict:
     confiable fue la coincidencia. Si el nombre es un sinónimo, GBIF
     devuelve el nombre aceptado actualmente.
     """
-    r = requests.get(
+    r = SESION.get(
         f"{API}/species/match",
         params={"name": nombre_cientifico, "kingdom": "Plantae"},
         timeout=30,
@@ -62,7 +91,7 @@ def _parametros_busqueda(taxon_key: int) -> dict:
 def contar_observaciones(taxon_key: int) -> int:
     """Cuántas observaciones con foto hay de esa especie en la Patagonia."""
     params = _parametros_busqueda(taxon_key) | {"limit": 0}
-    r = requests.get(f"{API}/occurrence/search", params=params, timeout=30)
+    r = SESION.get(f"{API}/occurrence/search", params=params, timeout=30)
     r.raise_for_status()
     return r.json()["count"]
 
@@ -74,7 +103,7 @@ def _foto_tamano_medio(url: str) -> str:
 
 
 def listar_fotos(taxon_key: int, maximo_observaciones: int = 400,
-                 pausa: float = 0.5) -> pd.DataFrame:
+                 pausa: float = 1.0) -> pd.DataFrame:
     """Devuelve una tabla con una fila por foto: URL, licencia, autor, etc.
 
     GBIF entrega los resultados por páginas de hasta 300. Pedimos página
@@ -85,7 +114,7 @@ def listar_fotos(taxon_key: int, maximo_observaciones: int = 400,
     while offset < maximo_observaciones:
         tam_pagina = min(300, maximo_observaciones - offset)
         params = _parametros_busqueda(taxon_key) | {"limit": tam_pagina, "offset": offset}
-        r = requests.get(f"{API}/occurrence/search", params=params, timeout=60)
+        r = SESION.get(f"{API}/occurrence/search", params=params, timeout=60)
         r.raise_for_status()
         datos = r.json()
         for obs in datos["results"]:
@@ -126,7 +155,7 @@ def descargar_fotos(tabla: pd.DataFrame, carpeta: Path, pausa: float = 0.2) -> p
         destino.parent.mkdir(parents=True, exist_ok=True)
         if not destino.exists():
             try:
-                r = requests.get(fila.url, timeout=60)
+                r = SESION.get(fila.url, timeout=60)
                 r.raise_for_status()
                 destino.write_bytes(r.content)
                 time.sleep(pausa)
