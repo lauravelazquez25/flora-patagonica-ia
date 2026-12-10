@@ -91,6 +91,9 @@ class Clasificador:
             return (f"## 🌳 Es un {r['respuesta'].split(' (')[0]}\n\n"
                     f"Probablemente {miembros}, pero con esta foto no puedo distinguir cuál. "
                     "Una foto de cerca de la hoja ayudaría.")
+        if r['nivel'] == 'otra':
+            return ("## 🔎 No la conozco\n\nParece una planta que no está entre las que aprendí. "
+                    "Puede ser otra especie, o una foto muy distinta de las que vi al entrenar.")
         return ("## 🤔 No estoy segura\n\nAbajo están las tres opciones más probables. "
                 "Probá con otra foto: más cerca, con buena luz y mostrando hoja o flor.")
 
@@ -104,13 +107,17 @@ def armar_interfaz(clasificador: Clasificador):
         r, probs = clasificador.predecir(imagen)
         return clasificador.texto_respuesta(r), probs
 
-    nombres = ', '.join(clasificador.config['clases'])
+    especies = [c for c in clasificador.config['clases'] if c != respuesta.OTRA]
+    nombres = ', '.join(especies)
+    if respuesta.OTRA in clasificador.config['clases']:
+        nota = "Si tu planta no está en la lista, intento decirte que no la conozco, aunque a veces me equivoco."
+    else:
+        nota = "Si tu planta no está en la lista, igual va a contestar alguna de estas, así que tomalo con cuidado."
     with gr.Blocks(title='Flora patagónica') as demo:
         gr.Markdown(
             "# 🌱 ¿Qué planta es?\n"
             "Prototipo para reconocer flora del bosque andino y la estepa patagónica.\n\n"
-            f"Conoce **{len(clasificador.config['clases'])} especies**: {nombres}. "
-            "Si tu planta no está en la lista, igual va a contestar alguna de estas, así que tomalo con cuidado."
+            f"Conoce **{len(especies)} especies**: {nombres}. " + nota
         )
         with gr.Row():
             with gr.Column():

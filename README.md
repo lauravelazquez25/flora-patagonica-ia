@@ -25,7 +25,7 @@ Ya existen apps que reconocen plantas, como iNaturalist o Pl@ntNet. Este proyect
 | 3. Evaluación | Matriz de confusión, top-3, umbral de "no estoy segura" | ✅ Diagnóstico: Nothofagus y "imán" coihue |
 | 4. Mejoras | Experimentos: más fotos y más resolución (300 px) | ✅ 82,3 % en prueba (antes 77,7 %) |
 | 4B. Respuesta | Especie, género (*Nothofagus*, *Berberis*) o "no estoy segura" | ✅ 76 % de respuestas útiles y correctas (antes 71,6 %) |
-| 5. Aplicación | Prototipo web con Gradio (`app/app.py`), prueba con plantas fuera de la lista, luego app móvil sin conexión | 🟡 Prototipo web listo |
+| 5. Aplicación | Prototipo web con Gradio (`app/app.py`), plantas fuera de la lista (46 % de falsas alarmas) y clase "otra planta", luego app móvil sin conexión | 🟡 Prototipo web listo |
 
 ## Estructura del repositorio
 
