@@ -4,3 +4,4 @@ matplotlib
 pillow
 tensorflow
 keras
+scikit-learn

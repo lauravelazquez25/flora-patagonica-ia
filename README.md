@@ -2,7 +2,7 @@
 
 Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usando redes neuronales y *transfer learning*.
 
-> **Estado:** en desarrollo · Etapas 1 (datos) y 2 (modelo base)
+> **Estado:** en desarrollo · Etapa 3 (evaluación)
 
 ## ¿Por qué este proyecto?
 
@@ -20,9 +20,9 @@ Ya existen apps que reconocen plantas, como iNaturalist o Pl@ntNet. Este proyect
 
 | Etapa | Contenido | Estado |
 |---|---|---|
-| 1. Datos | Descarga de fotos desde GBIF/iNaturalist, licencias, división de conjuntos | 🟡 En curso |
-| 2. Modelo base | Transfer learning con EfficientNetV2-B0 (Keras), aumento de datos, ajuste fino | 🟡 Notebook listo |
-| 3. Evaluación | Matriz de confusión, top-3, umbral de "no estoy segura" | ⚪ |
+| 1. Datos | Descarga de fotos desde GBIF/iNaturalist, licencias, división de conjuntos | ✅ 10.536 fotos |
+| 2. Modelo base | Transfer learning con EfficientNetV2-B0 (Keras), aumento de datos, ajuste fino | ✅ ~74 % en validación |
+| 3. Evaluación | Matriz de confusión, top-3, umbral de "no estoy segura" | 🟡 Notebook listo |
 | 4. Mejoras | Aumento de datos, ajuste fino | ⚪ |
 | 5. Aplicación | Prototipo web y luego app móvil sin conexión | ⚪ |
 
