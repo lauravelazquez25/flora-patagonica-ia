@@ -47,6 +47,7 @@
     .barra { height: 10px; background: var(--borde); border-radius: 5px; overflow: hidden; }
     .barra span { display: block; height: 100%; background: var(--hoja); }
     .nota { color: var(--suave); font-size: .88rem; }
+    .aviso { border-left: 4px solid var(--flor); padding: 6px 12px; background: var(--tarjeta); border-radius: 0 10px 10px 0; }
     a { color: var(--hoja); }
   </style>
 </head>
@@ -57,6 +58,7 @@
     <h1>Nativa <small>flora patagónica</small></h1>
   </header>
   <p>Sacá una foto de una planta del bosque andino o la estepa y Nativa intenta decirte cuál es. Conoce <strong id="cantidad">15</strong> especies: <span id="especies">…</span>.</p>
+  <p class="aviso">🌲 <strong>Nativa conoce flora silvestre patagónica, no plantas de interior ni de jardín.</strong> Con esas puede equivocarse, y muy segura.</p>
 
   <section class="tarjeta">
     <div class="botones">

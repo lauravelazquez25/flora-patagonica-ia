@@ -1,10 +1,24 @@
-# 🌿 Flora Patagónica IA
+# 🌱 Nativa · flora patagónica
 
 [![CI](https://github.com/lauravelazquez25/flora-patagonica-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/lauravelazquez25/flora-patagonica-ia/actions/workflows/ci.yml)
+[![Demo en Hugging Face](https://img.shields.io/badge/%F0%9F%8C%B1%20Demo-Hugging%20Face-1F4D3A)](https://huggingface.co/spaces/lauvelazquez/nativa)
+[![Modelo](https://img.shields.io/badge/Modelo-CC%20BY--NC--SA%204.0-6F8A2E)](https://huggingface.co/lauvelazquez/nativa-flora-patagonica)
 
-Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usando redes neuronales y *transfer learning*.
+Reconocimiento de plantas nativas de la Patagonia a partir de una foto, con redes neuronales y *transfer learning*. El modelo **corre en el dispositivo**: la foto no sale del celular.
 
-> **Estado:** en desarrollo · Etapa 5 completa: prototipo web que reconoce 15 especies, dice "no la conozco" ante plantas que no aprendió y avisa con cuidado cuando ve una invasora. El código está ordenado en un paquete con tests y chequeos automáticos. El modelo ya está publicado en Hugging Face; en curso: la demo que corre en el navegador.
+### 👉 [Probá la demo](https://huggingface.co/spaces/lauvelazquez/nativa) · [Ficha del modelo](https://huggingface.co/lauvelazquez/nativa-flora-patagonica)
+
+<!-- CAPTURA -->
+
+| En números (conjunto de prueba) | |
+|---|---|
+| Acierto cuando nombra una especie | **94,3 %** |
+| Respuestas útiles y correctas (especie o género) | **70,7 %** |
+| Precisión de la alerta de invasora | **97,7 %** |
+| Plantas nunca vistas que reciben un nombre (falsas alarmas) | **15,0 %** (antes 46 %) |
+| Versión para el navegador (LiteRT, float16) | **11,9 MB**, misma respuesta que el original en 600 de 600 fotos de validación |
+
+> **Estado:** versión 1 completa y publicada. Reconoce 15 especies del bosque andino y la estepa, responde con el género o "no estoy segura" cuando duda, dice "no la conozco" ante plantas que no aprendió y avisa con cuidado cuando ve una invasora. La app móvil sin conexión queda como [trabajo futuro](#trabajo-futuro).
 
 ## Qué hace distinto este proyecto
 
@@ -15,7 +29,7 @@ Ya existen apps excelentes para reconocer plantas, como Seek (iNaturalist) o Pl@
 3. **Honesto con la duda, con números.** Responde la especie, el género (*Nothofagus*, *Berberis*) o "no estoy segura". Los umbrales se eligieron en validación exigiendo un acierto ≥ 90 % al nombrar especie, y se informan los aciertos medidos en prueba.
 4. **Mide lo que no sabe.** Evaluamos qué responde ante plantas que no están en la lista y lo publicamos. Con una clase "otra planta" las falsas alarmas bajaron de 46 % a 17,5 %, medido con 10 especies que el modelo nunca vio.
 5. **Abierto y en español, para aprender.** Cada decisión, cada experimento y cada error están explicados en notebooks y memos, para que cualquiera pueda reproducirlo o usarlo como material de estudio.
-6. **Sin señal** *(planificado, etapa 6)*. El objetivo es que funcione en el celular sin conexión, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
+6. **En el dispositivo.** La demo ya corre el modelo en el navegador (LiteRT.js), sin servidor. El paso siguiente es una app que funcione **sin señal**, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
 
 Para el detalle de qué hacen los otros proyectos y apps, ver [`docs/trabajos_relacionados.md`](docs/trabajos_relacionados.md).
 
@@ -69,8 +83,8 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | 5d. Umbrales y alerta de invasora | Elegir de nuevo los umbrales y exigir más confianza para avisar "invasora" | [09](notebooks/09_umbrales.ipynb) | ✅ Precisión de la alerta 94,8 → 97,7 % |
 | 5e. Publicación del modelo | Modelo con ficha y créditos de cada foto en Hugging Face | [10](notebooks/10_publicar.ipynb) | ✅ Publicado |
 | [11](notebooks/11_litert.ipynb) | El modelo en el navegador: LiteRT y la demo pública |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/11_litert.ipynb) |
-| 5f. Demo en el navegador | Modelo convertido a LiteRT; la demo corre en el dispositivo (Space estático gratis) | [11](notebooks/11_litert.ipynb) | 🟡 Preparado |
-| 6. App móvil | App sin conexión con el mismo modelo LiteRT | — | ⚪ |
+| 5f. Demo en el navegador | Modelo convertido a LiteRT; la demo corre en el dispositivo (Space estático gratis) | [11](notebooks/11_litert.ipynb) | ✅ Publicada |
+| 6. App móvil | App sin conexión con el mismo modelo LiteRT | — | ⚪ [Trabajo futuro](#trabajo-futuro) |
 
 Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, las decisiones, los resultados medidos y lo aprendido.
 
@@ -108,6 +122,7 @@ Modelo con clase "otra planta" y umbrales del notebook 09.
 - **Ñire y lenga** se siguen confundiendo entre sí. Por eso existe la respuesta por género.
 - **Calibración.** Hay errores con confianza alta, por ejemplo un michay tomado por coihue con 91 %. La confianza del modelo no es una probabilidad "honesta".
 - **Conjunto cerrado.** El modelo siempre elige una de sus 15 especies. Ante 10 especies que no conoce, nombró una especie o un género en el 46 % de los casos, y subir el umbral no lo resuelve porque las confianzas de conocidas y desconocidas se superponen. Con la clase "otra planta" (notebook 08) y los umbrales del notebook 09 bajó a 15,0 %, pero todavía 1 de cada 7 plantas desconocidas recibe un nombre (parrilla y maitén son las que más engañan).
+- **Solo flora silvestre.** No aprendió plantas de interior ni de jardín: con ellas puede equivocarse con mucha seguridad. La demo lo avisa.
 - **Detección de invasoras.** La alerta pide mucha confianza, así que 1 de cada 3 fotos de rosa mosqueta o retama recibe "no estoy segura" (la invasora aparece entre las 3 opciones). Incluso sin ese umbral, 1 de cada 4 no se reconocía.
 
 ## Cómo usarlo
@@ -155,6 +170,14 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 ├── .github/workflows/  chequeos automáticos (ruff + pytest) en cada pull request
 └── pyproject.toml  dependencias y configuración del paquete, de ruff y de pytest
 ```
+
+## Trabajo futuro
+
+- **App móvil sin conexión.** Lo más difícil ya está hecho: el modelo convertido a LiteRT (`modelo_otra.tflite`, 11,9 MB) está publicado y verificado contra el original. Falta la app (Android primero) con la misma regla de respuesta y sus tests de paridad.
+- **Calibración** (*temperature scaling*). Hoy el modelo a veces se equivoca muy seguro, como con plantas de interior. Calibrarlo haría que "90 % de confianza" signifique de verdad acertar 9 de cada 10.
+- **Un examen nuevo de plantas nunca vistas.** Las 10 especies del notebook 07 ya se usaron para decidir. Para seguir ajustando hace falta otro conjunto, que no se haya mirado.
+- **Más especies y una ficha por especie:** nombre en mapudungun, cómo distinguirla de las parecidas y qué hacer con las invasoras.
+- **Aportar a la ciencia ciudadana:** registrar observaciones sin conexión y subirlas a iNaturalist.
 
 ## Datos y créditos
 
