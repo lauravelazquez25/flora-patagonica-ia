@@ -19,8 +19,9 @@ Notebook: [`10_publicar.ipynb`](../../notebooks/10_publicar.ipynb) · 11 de dici
 
 ## Decisiones (2026-12-11)
 
-- **Licencia del modelo: CC BY-NC-SA 4.0.** El 78 % de las fotos son CC BY-NC (uso no comercial). "SA" pide que las versiones derivadas se compartan igual.
-  - Salvedad: si un modelo es "obra derivada" de sus fotos es una pregunta legal abierta, y las 57 fotos CC BY-SA (0,5 %) piden una condición que no coincide exactamente con NC-SA. Se eligió no reentrenar sin ellas.
+- **Licencia del modelo: CC BY-NC-SA 4.0.** La gran mayoría de las fotos tiene licencia no comercial (NC). "SA" pide que las versiones derivadas se compartan igual.
+  - Salvedad: si un modelo es "obra derivada" de sus fotos es una pregunta legal abierta, y las fotos CC BY-SA piden una condición que no coincide exactamente con NC-SA. Se eligió no reentrenar sin ellas.
+  - Los números cambian según qué fotos se cuenten: en la tabla original de 15 especies había 57 BY-SA (0,5 %). Sumando las fotos extra de entrenamiento y las de "otra planta", la ficha cuenta 108 BY-SA. Por eso la ficha **calcula** los porcentajes a partir de las fotos usadas, en lugar de escribirlos a mano.
 - **Código: MIT**, como el resto del repositorio.
 - **Token:** tipo *Write*, guardado como secreto de Colab (`HF_TOKEN`), nunca en el notebook.
 - **Modelo y demo separados:** el modelo es el resultado (con licencia, métricas y créditos); la demo es una forma de usarlo. La app móvil va a bajar el modelo del mismo repo.
