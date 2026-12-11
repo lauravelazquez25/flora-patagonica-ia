@@ -19,6 +19,33 @@ Para el detalle de qué hacen los otros proyectos y apps, ver [`docs/trabajos_re
 
 La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de principios y también una condición de los datos: la mayoría de las fotos tienen licencia CC BY-NC.
 
+## Tecnologías y técnicas
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Gradio](https://img.shields.io/badge/Gradio-F97316?logo=gradio&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
+![Git](https://img.shields.io/badge/Git%20%2F%20GitHub-F05032?logo=git&logoColor=white)
+
+| Área | Herramientas | Para qué se usaron |
+|---|---|---|
+| Lenguaje | **Python 3** | Todo el proyecto: paquete reutilizable en `src/` y notebooks |
+| Deep learning | **TensorFlow**, **Keras 3** | Transfer learning con **EfficientNetV2-B0** (ImageNet), aumento de datos, ajuste fino en dos etapas, *early stopping*, pesos por clase y pipeline de imágenes con `tf.data` |
+| Evaluación | **scikit-learn** | Matriz de confusión, precisión, *recall* y reporte por clase |
+| Datos | **pandas**, **NumPy**, **Pillow** | Tablas de fotos, licencias y división de conjuntos; manejo de imágenes (incluida la orientación EXIF de fotos de celular) |
+| Visualización | **Matplotlib** | Curvas de entrenamiento, histogramas de confianza, curvas de costo de umbrales |
+| Obtención de datos | **API REST de GBIF**, **requests**, **urllib3** | Descarga de fotos de iNaturalist con paginación, reintentos con espera exponencial y respeto de `Retry-After` |
+| Aplicación | **Gradio** | Prototipo web: subir o sacar una foto y obtener la respuesta, con enlace público para probar desde el celular |
+| Entorno | **Google Colab** (GPU T4), **Google Drive**, **Jupyter** | Entrenamiento con GPU, almacenamiento persistente, notebooks explicados paso a paso |
+| Control de versiones | **Git**, **GitHub** | Una rama y un *pull request* por etapa, con historial documentado |
+| Próximamente | **LiteRT** (ex TensorFlow Lite) | Modelo en el celular, sin conexión |
+
+**Técnicas de ML aplicadas:** *transfer learning* y *fine-tuning*; división por observación para evitar *data leakage*; experimentos controlados (una variable por vez, semilla fija); selección de modelo y umbrales solo con validación; clasificación jerárquica (especie / género / "no sé"); métricas orientadas al uso (cobertura vs. acierto); evaluación de conjunto abierto (*open-set*) con especies nunca vistas.
+
 ## Especies de la primera versión
 
 15 especies de bosque andino y estepa, incluidas dos invasoras (rosa mosqueta y retama). La lista completa está en [`data/especies.csv`](data/especies.csv).
