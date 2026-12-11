@@ -25,3 +25,10 @@ jobs:
 
       - name: Tests (incluye "ningún notebook tiene salidas guardadas")
         run: pytest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Tests de la demo web (la regla y la foto, en JavaScript, igual que en Python)
+        run: node --test 'web/pruebas/*.test.js'

@@ -12,8 +12,8 @@ Notebook: [`10_publicar.ipynb`](../../notebooks/10_publicar.ipynb) · 11 de dici
 ## Qué hice
 
 - **Repo del modelo** (`lauvelazquez/nativa-flora-patagonica`): pesos, `config_app.json`, `especies.csv`, una **ficha del modelo** (qué hace, datos, resultados, limitaciones, usos previstos y no previstos, licencia) y `atribuciones.csv` con autor, licencia y enlace de cada foto usada.
-- **Space** (`lauvelazquez/nativa`): la misma interfaz de `app/app.py`, que baja el modelo del repo. Las plantillas están en [`space/`](../../space/).
-- El Space fija las **mismas versiones** de Python, TensorFlow, Keras y Gradio del Colab que publicó, y el paquete `nativa` en el mismo commit.
+- **Space** (`lauvelazquez/nativa`): planeado con Gradio; ver Resultados.
+- El Space de Gradio iba a fijar las **mismas versiones** de Python, TensorFlow, Keras y Gradio del Colab (esa parte se retiró del notebook 10).
 - **Control de coherencia:** el notebook responde tres fotos antes de publicar; la demo publicada tiene que responder lo mismo.
 - Nada se publica sin cambiar `PUBLICAR_MODELO` / `PUBLICAR_SPACE` a `True`.
 
@@ -28,7 +28,9 @@ Notebook: [`10_publicar.ipynb`](../../notebooks/10_publicar.ipynb) · 11 de dici
 
 ## Resultados
 
-_Pendiente: completar después de publicar (¿la demo respondió igual a las tres fotos de control?)._
+- **Modelo publicado** (2026-12-11): `lauvelazquez/nativa-flora-patagonica`. Antes de publicar se revisó la ficha. Así se encontró que el 0,5 % de fotos CC BY-SA estaba escrito a mano y no coincidía con la tabla (108 fotos, 0,7 %). Ahora la ficha calcula esos porcentajes (PR 26).
+- **Demo con Gradio: no se pudo publicar.** Hugging Face respondió *402 Payment Required*: desde fines de septiembre de 2026, las cuentas gratuitas tienen cuota 0 para Spaces de Gradio y Docker en CPU básica. Los Spaces estáticos siguen gratis.
+- Decisión (Laura, 2026-12-11): no pagar PRO. La demo se rehízo para que el modelo corra **en el navegador** con LiteRT.js (memo 11).
 
 ## Aprendizajes
 

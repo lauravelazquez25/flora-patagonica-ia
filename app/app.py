@@ -7,8 +7,7 @@ Usa exactamente lo que medimos en los notebooks:
 Cómo correrlo:
 - En Colab: notebook `06_prototipo.ipynb`.
 - En una computadora:  python app/app.py --modelos RUTA/A/modelos [--compartir]
-- En Hugging Face Spaces: el notebook `10_publicar.ipynb` copia este archivo al Space
-  (como `prototipo.py`) junto con `space/app.py`, que baja el modelo del Hub.
+- La demo pública no usa este archivo: corre en el navegador (carpeta `web/`, notebook 11).
 """
 
 from __future__ import annotations
