@@ -76,7 +76,7 @@ def evaluar_regla(prob: np.ndarray, etiquetas, clases: list[str], umbral_especie
     n = {'especie': 0, 'grupo': 0, 'no_se': 0, 'otra': 0}
     aciertos = {'especie': 0, 'grupo': 0}
     top3_no_se = 0
-    for p, e in zip(prob, etiquetas):
+    for p, e in zip(prob, etiquetas, strict=True):
         r = responder(p, clases, umbral_especie, umbral_grupo, grupos, invasoras, umbral_invasora)
         real = clases[int(e)]
         n[r['nivel']] += 1
@@ -113,7 +113,7 @@ def evaluar_alerta_invasora(prob: np.ndarray, reales, clases: list[str], umbral_
     - **alertas falsas**: cantidad de alertas sobre plantas que no eran esa invasora.
     """
     alertas = correctas = de_invasoras = detectadas = 0
-    for p, real in zip(prob, reales):
+    for p, real in zip(prob, reales, strict=True):
         r = responder(p, clases, umbral_especie, umbral_grupo, grupos, invasoras, umbral_invasora)
         alerta = r['nivel'] == 'especie' and r['respuesta'] in invasoras
         alertas += alerta

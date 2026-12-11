@@ -34,3 +34,13 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+# Los notebooks se revisan aparte (tienen comandos de Colab como !pip).
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+# E/F: errores y nombres sin usar · I: orden de imports · B: errores comunes · UP: sintaxis moderna
+select = ["E", "F", "I", "B", "UP"]

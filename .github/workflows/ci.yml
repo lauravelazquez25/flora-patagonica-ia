@@ -1,0 +1,27 @@
+# Chequeos automáticos: corren en cada push a main y en cada pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  chequeos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar el paquete con herramientas de desarrollo
+        run: pip install -e ".[dev]"
+
+      - name: Estilo de código (ruff)
+        run: ruff check .
+
+      - name: Tests (incluye "ningún notebook tiene salidas guardadas")
+        run: pytest

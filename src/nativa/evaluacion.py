@@ -22,7 +22,7 @@ def predecir(modelo, tabla: pd.DataFrame, tamano, verbose: int = 0) -> np.ndarra
 def top_k(prob: np.ndarray, etiquetas, k: int = 3) -> float:
     """Proporción de fotos cuya especie real está entre las `k` más probables."""
     mejores = np.argsort(prob, axis=1)[:, ::-1][:, :k]
-    return float(np.mean([e in fila for e, fila in zip(etiquetas, mejores)]))
+    return float(np.mean([e in fila for e, fila in zip(etiquetas, mejores, strict=True)]))
 
 
 def exactitud_por_observacion(tabla: pd.DataFrame, prob: np.ndarray) -> float:
@@ -58,7 +58,7 @@ def alertas_falsas(prob: np.ndarray, reales, clases: list[str], umbral_especie: 
                    invasoras, umbral_invasora: float | None, grupos: dict = GRUPOS) -> pd.DataFrame:
     """Fotos que recibieron una alerta de invasora que no correspondía: qué planta era y qué dijo la app."""
     filas = []
-    for p, real in zip(prob, reales):
+    for p, real in zip(prob, reales, strict=True):
         r = respuesta.responder(p, clases, umbral_especie, umbral_grupo, grupos, invasoras, umbral_invasora)
         if r['nivel'] == 'especie' and r['respuesta'] in invasoras and r['respuesta'] != real:
             filas.append({'planta real': real, 'la app dijo': r['respuesta']})
@@ -75,7 +75,7 @@ def tipos_por_especie(prob: np.ndarray, etiquetas, clases: list[str], umbral_esp
     "No la conozco" se cuenta junto con "no estoy segura": las dos son respuestas que no nombran nada.
     """
     filas = []
-    for p, e in zip(prob, etiquetas):
+    for p, e in zip(prob, etiquetas, strict=True):
         real = clases[int(e)]
         r = respuesta.responder(p, clases, umbral_especie, umbral_grupo, grupos)
         if r['nivel'] == 'especie':
