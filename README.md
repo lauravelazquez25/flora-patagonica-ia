@@ -4,14 +4,18 @@ Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usan
 
 > **Estado:** en desarrollo · Etapa 5: prototipo web funcionando. En curso: enseñarle al modelo a decir "no la conozco".
 
-## ¿Por qué este proyecto?
+## Qué hace distinto este proyecto
 
-Ya existen apps que reconocen plantas, como iNaturalist o Pl@ntNet. Este proyecto busca algo distinto:
+Ya existen apps excelentes para reconocer plantas, como Seek (iNaturalist) o Pl@ntNet, con miles de especies de todo el mundo. Este proyecto no compite en cobertura. Su apuesta es otra:
 
-- **Funcionar sin señal**, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
-- **Dar información local:** nombre común regional y si la planta es nativa o invasora.
-- **Ser honesto con la duda:** responder por género o decir "no estoy segura" antes que inventar.
-- **Aprender**, documentando cada paso para que cualquiera pueda reproducirlo.
+1. **Pensado para la Patagonia.** Elige especies de bosque andino y estepa, con nombres comunes regionales y fotos de la región (latitud −56° a −37°). Las apps generalistas cubren el mundo entero y no priorizan la flora local.
+2. **Alerta de invasoras, con cuidado.** Avisa cuando la planta es una invasora (rosa mosqueta, retama). Además mide cuántas veces confunde una nativa con una invasora, porque ese error puede terminar en arrancar una planta que había que proteger.
+3. **Honesto con la duda, con números.** Responde la especie, el género (*Nothofagus*, *Berberis*) o "no estoy segura". Los umbrales se eligieron en validación exigiendo un acierto ≥ 90 % al nombrar especie, y se informan los aciertos medidos en prueba.
+4. **Mide lo que no sabe.** Evaluamos qué responde ante plantas que no están en la lista (46 % de falsas alarmas) y lo publicamos. Ahora estamos probando una solución, evaluada con especies que el modelo nunca vio.
+5. **Abierto y en español, para aprender.** Cada decisión, cada experimento y cada error están explicados en notebooks y bitácoras, para que cualquiera pueda reproducirlo o usarlo como material de estudio.
+6. **Sin señal** *(planificado, etapa 6)*. El objetivo es que funcione en el celular sin conexión, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
+
+Para el detalle de qué hacen los otros proyectos y apps, ver [`docs/trabajos_relacionados.md`](docs/trabajos_relacionados.md).
 
 La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de principios y también una condición de los datos: la mayoría de las fotos tienen licencia CC BY-NC.
 
