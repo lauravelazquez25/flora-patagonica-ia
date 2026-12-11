@@ -39,7 +39,7 @@ Notebook: [`01_datos.ipynb`](../../notebooks/01_datos.ipynb) · 4 de diciembre d
 
 ## Mis notas
 
-### Conceptos nuevos
+### Conceptos involucrados
 
 - **Grado de investigación (iNaturalist):**
 - **Desbalance de clases:**

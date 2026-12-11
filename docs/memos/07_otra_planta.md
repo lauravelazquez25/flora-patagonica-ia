@@ -58,7 +58,7 @@ El modelo reparte siempre el 100 % de la probabilidad entre sus 15 especies: no 
 
 ## Mis notas
 
-### Conceptos nuevos
+### Conceptos involucrados
 
 - **Conjunto cerrado vs. conjunto abierto:**
 - **Por qué el examen usa especies que el modelo nunca vio, y tampoco sus géneros:**

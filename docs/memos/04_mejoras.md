@@ -42,7 +42,7 @@ Las fotos nuevas se sumaron **solo a entrenamiento**. Validación y prueba no ca
 
 ## Mis notas
 
-### Conceptos nuevos
+### Conceptos involucrados
 
 - **Experimento controlado (una variable a la vez):**
 - **Por qué validación y prueba no pueden cambiar entre experimentos:**
