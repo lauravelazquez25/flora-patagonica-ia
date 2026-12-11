@@ -1,49 +1,45 @@
-# Bitácora · Etapa 5: prototipo web
+# Bitácora · Etapa 5a: prototipo web
 
-> Completá esta bitácora mientras usás `notebooks/06_prototipo.ipynb`.
+Notebook: [`06_prototipo.ipynb`](../../notebooks/06_prototipo.ipynb) · 10 de diciembre de 2026
 
-## Qué armamos
+> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
 
-- Página web con Gradio (`app/app.py`) que usa el modelo `ambas`, `config_app.json` y la regla de `src/respuesta.py`.
-- Enlace público temporal (72 h) para probar desde el celular.
+## Qué hice
 
-## Pruebas con fotos nuevas
+- Armé una página web con **Gradio** ([`app/app.py`](../../app/app.py)). Se sube o se saca una foto y responde especie, género o "no estoy segura", con las 3 más probables.
+- La página muestra el nombre científico y el ambiente de cada especie. Si es invasora, agrega una alerta: *"confirmá antes de arrancarla"*.
+- La app **no tiene umbrales propios**: lee `config_app.json` y usa `src/respuesta.py`, así que responde exactamente lo que se midió.
+- El enlace público temporal de Gradio permite probarla desde el celular. Dura hasta una semana y se corta al cerrar Colab.
 
-| # | Qué fotografié | Especie real | Respuesta de la app | Nivel (especie / grupo / no sé) | Confianza | ¿Correcta? |
+## Primeras pruebas con fotos propias
+
+| Qué fotografié | Respuesta de la app | Confianza | ¿Correcta? |
+|---|---|---|---|
+| Amancay (flor) | Amancay | 100 % | ✅ |
+| Mutisia (casi solo hojas y zarcillos) | Mutisia | 99 % | ✅ |
+
+## Aprendizajes
+
+- Dos aciertos son una anécdota, no una evidencia. Además son dos de las especies más fáciles (89 % y 92 % en la matriz de confusión).
+- La mutisia reconocida casi sin flor sugiere que el modelo aprendió algo de las hojas.
+- Una confianza de 100 % no es una garantía.
+- La prueba más importante es mostrarle **algo que no está en la lista**. Eso llevó a la etapa 5b ([bitácora 07](07_otra_planta.md)).
+
+## Mis notas
+
+### Más pruebas
+
+| # | Qué fotografié | Especie real | Respuesta | Nivel | Confianza | ¿Correcta? |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
 
-## Plantas que NO están en la lista
+### Comparación con Seek
 
-¿Qué contestó la app? ¿Con cuánta confianza? ¿Alguna vez dijo "no estoy segura"?
+Ver la tarea en [`docs/trabajos_relacionados.md`](../trabajos_relacionados.md).
 
--
-
-## Conceptos nuevos
-
-- **Prototipo:**
-- **Problema de conjunto cerrado:**
-- **Diferencia entre las fotos de iNaturalist y las mías:**
-
-## Preguntas para reflexionar
+### Preguntas para reflexionar
 
 1. ¿Las respuestas se entienden sin saber de ML? ¿Qué texto cambiaría?
-2. Después de probar plantas fuera de la lista: ¿la app necesita una clase "otra cosa" antes de la versión móvil?
-3. ¿A quién le mostraría el prototipo primero, y qué le preguntaría?
-
-## Plantas fuera de la lista, medido (`notebooks/07_fuera_de_lista.ipynb`)
-
-- Falsas alarmas en total (nombra especie o grupo): __ %
-- Especie de afuera que más confunde, y con cuál: 
-- ¿Alguna nativa recibió "invasora"? ¿Cuántas veces?: 
-- Confianza ≥ 0,90: prueba __ % · fuera de la lista __ %
-- Camino elegido (regla actual / subir umbral / clase "otra planta") y por qué:
+2. ¿A quién le mostraría el prototipo primero, y qué le preguntaría?

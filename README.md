@@ -64,7 +64,7 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | 5c. Clase "otra planta" | Entrenar con ~60 especies más para poder decir "no la conozco" | [08](notebooks/08_otra_planta.ipynb) | 🟡 En curso |
 | 6. App móvil | Modelo convertido a LiteRT (TFLite), funciona sin conexión | — | ⚪ |
 
-Cada etapa tiene su bitácora de aprendizaje en [`docs/bitacora/`](docs/bitacora/).
+Cada etapa tiene su bitácora en [`docs/bitacora/`](docs/bitacora/), con lo que se hizo, las decisiones, los resultados medidos y lo aprendido.
 
 ## Método, en breve
 
