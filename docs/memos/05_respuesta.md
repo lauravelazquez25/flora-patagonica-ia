@@ -8,7 +8,7 @@ Notebook: [`05_respuesta.ipynb`](../../notebooks/05_respuesta.ipynb) · 10 de di
 
 Con el modelo `ambas`, la confusión ñire↔lenga se volvió simétrica (17 % y 18 %) y su total no bajó. Con una sola foto, quizá sea un techo. Una persona botánica, frente a una foto dudosa, diría "es un *Nothofagus*": le enseñamos a la app a hacer lo mismo.
 
-## La regla (`src/respuesta.py`)
+## La regla (`src/nativa/respuesta.py`)
 
 1. Si la especie más probable supera el **umbral de especie**, nombra la especie.
 2. Si no, pero pertenece a un grupo (*Nothofagus*: lenga, ñire, coihue; *Berberis*: calafate, michay) y la suma del grupo supera el **umbral de grupo**, nombra el género.

@@ -8,7 +8,7 @@ Notebook: [`06_prototipo.ipynb`](../../notebooks/06_prototipo.ipynb) · 10 de di
 
 - Armé una página web con **Gradio** ([`app/app.py`](../../app/app.py)). Se sube o se saca una foto y responde especie, género o "no estoy segura", con las 3 más probables.
 - La página muestra el nombre científico y el ambiente de cada especie. Si es invasora, agrega una alerta: *"confirmá antes de arrancarla"*.
-- La app **no tiene umbrales propios**: lee `config_app.json` y usa `src/respuesta.py`, así que responde exactamente lo que se midió.
+- La app **no tiene umbrales propios**: lee `config_app.json` y usa `src/nativa/respuesta.py`, así que responde exactamente lo que se midió.
 - El enlace público temporal de Gradio permite probarla desde el celular. Dura hasta una semana y se corta al cerrar Colab.
 
 ## Primeras pruebas con fotos propias

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nativa"
+version = "0.1.0"
+description = "Nativa: reconocimiento de flora patagónica con transfer learning"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Laura Velázquez" }]
+requires-python = ">=3.10"
+# Dependencias livianas: alcanzan para la regla de respuesta y la descarga de datos.
+dependencies = [
+    "numpy",
+    "pandas",
+    "requests",
+    "pillow",
+]
+
+[project.optional-dependencies]
+# Entrenar y evaluar modelos (en Colab ya vienen instaladas).
+ml = ["tensorflow>=2.16", "keras>=3", "scikit-learn", "matplotlib"]
+# Prototipo web.
+app = ["gradio"]
+# Desarrollo: tests y estilo de código.
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Repositorio = "https://github.com/lauravelazquez25/flora-patagonica-ia"
+
+[tool.setuptools.packages.find]
+where = ["src"]

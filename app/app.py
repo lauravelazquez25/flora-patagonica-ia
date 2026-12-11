@@ -1,9 +1,8 @@
 """Prototipo web de la app: subís una foto y te dice qué planta es.
 
 Usa exactamente lo que medimos en los notebooks:
-- el modelo ganador (`modelo_ambas.keras`),
-- la configuración guardada por el notebook 05 (`config_app.json`),
-- la regla de respuesta de `src/respuesta.py` (especie, género o "no estoy segura").
+- el modelo y la configuración guardados por los notebooks (`config_app.json`),
+- la regla de respuesta de `src/nativa/respuesta.py` (especie, género o "no estoy segura").
 
 Cómo correrlo:
 - En Colab: notebook `06_prototipo.ipynb`.
@@ -22,8 +21,11 @@ import pandas as pd
 from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.append(str(RAIZ))
-from src import respuesta  # noqa: E402
+try:
+    from nativa import respuesta
+except ImportError:  # sin instalar el paquete (pip install -e .), lo buscamos en src/
+    sys.path.append(str(RAIZ / 'src'))
+    from nativa import respuesta
 
 
 def aviso(config: dict) -> str:
