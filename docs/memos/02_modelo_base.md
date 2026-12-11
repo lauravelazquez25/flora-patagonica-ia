@@ -34,7 +34,7 @@ Notebook: [`02_modelo_base.ipynb`](../../notebooks/02_modelo_base.ipynb) · 4 de
 
 ## Mis notas
 
-### Conceptos nuevos
+### Conceptos involucrados
 
 - **Transfer learning:**
 - **Capas congeladas / entrenables:**

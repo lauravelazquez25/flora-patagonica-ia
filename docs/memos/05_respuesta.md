@@ -40,7 +40,7 @@ Con el modelo `ambas`, la confusión ñire↔lenga se volvió simétrica (17 % y
 
 ## Mis notas
 
-### Conceptos nuevos
+### Conceptos involucrados
 
 - **Clasificación jerárquica (especie / género):**
 - **Cobertura vs. acierto:**

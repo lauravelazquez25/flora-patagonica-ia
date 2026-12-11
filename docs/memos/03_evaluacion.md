@@ -39,7 +39,7 @@ Notebook: [`03_evaluacion.ipynb`](../../notebooks/03_evaluacion.ipynb) · 10 de 
 
 ## Mis notas
 
-### Conceptos nuevos
+### Conceptos involucrados
 
 - **Precisión vs. sensibilidad:**
 - **Matriz de confusión:**
