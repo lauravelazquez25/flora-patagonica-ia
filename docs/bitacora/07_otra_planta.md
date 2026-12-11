@@ -15,7 +15,7 @@ El modelo reparte siempre el 100 % de la probabilidad entre sus 15 especies: no 
   - diente de león 60 %, parrilla 58 %, dedalera 55 %;
   - chilco 52 %, pino oregón 52 %, maitén 40 %;
   - ciprés 38 %, lupino 35 %, mata negra 28 %.
-  - La laura no se descargó.
+  - La laura no aparece en los resultados (falta verificar por qué).
 - **Confusiones más frecuentes (fotos):**
   - dedalera → rosa mosqueta 🚩 (16);
   - parrilla → lenga (16) y pino oregón → lenga (15);
