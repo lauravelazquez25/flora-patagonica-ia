@@ -70,7 +70,8 @@ class Clasificador:
         """Devuelve (respuesta de la regla, probabilidades por clase)."""
         c = self.config
         prob = self.modelo.predict(preparar_imagen(imagen, c['tamano']), verbose=0)[0]
-        r = respuesta.responder(prob, c['clases'], c['umbral_especie'], c['umbral_grupo'], c['grupos'])
+        r = respuesta.responder(prob, c['clases'], c['umbral_especie'], c['umbral_grupo'], c['grupos'],
+                               c.get('invasoras', ()), c.get('umbral_invasora'))
         return r, {clase: float(p) for clase, p in zip(c['clases'], prob)}
 
     def ficha(self, nombre: str) -> str:

@@ -76,3 +76,25 @@ def armar_dataset(tabla: pd.DataFrame, mezclar: bool = False, tamano=TAMANO):
         ds = ds.shuffle(len(tabla), seed=42)
     return (ds.map(lambda r, e: leer_foto(r, e, tamano), num_parallel_calls=tf.data.AUTOTUNE)
               .batch(LOTE).prefetch(tf.data.AUTOTUNE))
+
+
+def cargar_otras(carpeta_proyecto: Path, en_colab: bool, etiqueta: int, nombre: str = 'Otra planta') -> pd.DataFrame:
+    """Fotos de "otra planta" que bajó el notebook 08 (otras.csv + fotos_otras.zip).
+
+    En Colab descomprime el zip al disco local la primera vez. Saca las ND y
+    deja `nombre_comun` y `etiqueta` de la clase "otra planta"; la especie
+    verdadera queda en `especie_real`.
+    """
+    carpeta_proyecto = Path(carpeta_proyecto)
+    carpeta = Path('/content/fotos_otras') if en_colab else carpeta_proyecto / 'fotos_otras'
+    zip_drive = carpeta_proyecto / 'fotos_otras.zip'
+    if en_colab and not carpeta.exists():
+        print('Copiando fotos_otras.zip desde Drive...')
+        shutil.copy(zip_drive, '/content/fotos_otras.zip')
+        subprocess.run(['unzip', '-q', '/content/fotos_otras.zip', '-d', '/content'], check=True)
+        Path('/content/fotos_otras.zip').unlink()
+    otras = pd.read_csv(carpeta_proyecto / 'otras.csv').dropna(subset=['archivo'])
+    otras['archivo'] = otras['archivo'].map(lambda p: str(carpeta / p))
+    otras = otras[otras['archivo'].map(lambda p: Path(p).exists())]
+    otras = otras[~otras['licencia'].astype(str).str.contains('-nd/', na=False)]
+    return otras.assign(nombre_comun=nombre, etiqueta=etiqueta).reset_index(drop=True)
