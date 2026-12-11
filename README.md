@@ -11,7 +11,7 @@ Ya existen apps excelentes para reconocer plantas, como Seek (iNaturalist) o Pl@
 1. **Pensado para la Patagonia.** Elige especies de bosque andino y estepa, con nombres comunes regionales y fotos de la región (latitud −56° a −37°). Las apps generalistas cubren el mundo entero y no priorizan la flora local.
 2. **Alerta de invasoras, con cuidado.** Avisa cuando la planta es una invasora (rosa mosqueta, retama). Además mide cuántas veces confunde una nativa con una invasora, porque ese error puede terminar en arrancar una planta que había que proteger.
 3. **Honesto con la duda, con números.** Responde la especie, el género (*Nothofagus*, *Berberis*) o "no estoy segura". Los umbrales se eligieron en validación exigiendo un acierto ≥ 90 % al nombrar especie, y se informan los aciertos medidos en prueba.
-4. **Mide lo que no sabe.** Evaluamos qué responde ante plantas que no están en la lista (46 % de falsas alarmas) y lo publicamos. Ahora estamos probando una solución, evaluada con especies que el modelo nunca vio.
+4. **Mide lo que no sabe.** Evaluamos qué responde ante plantas que no están en la lista y lo publicamos. Con una clase "otra planta" las falsas alarmas bajaron de 46 % a 17,5 %, medido con 10 especies que el modelo nunca vio.
 5. **Abierto y en español, para aprender.** Cada decisión, cada experimento y cada error están explicados en notebooks y memos, para que cualquiera pueda reproducirlo o usarlo como material de estudio.
 6. **Sin señal** *(planificado, etapa 6)*. El objetivo es que funcione en el celular sin conexión, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
 
@@ -61,7 +61,7 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | 4B. Respuesta | Especie, género (*Nothofagus*, *Berberis*) o "no estoy segura" | [05](notebooks/05_respuesta.ipynb) | ✅ 76,0 % de respuestas útiles y correctas (antes 71,6 %) |
 | 5a. Prototipo web | Página con Gradio que usa el modelo y la regla tal como se midieron | [06](notebooks/06_prototipo.ipynb) | ✅ Funcionando |
 | 5b. Plantas desconocidas | Qué responde ante 10 especies que no conoce | [07](notebooks/07_fuera_de_lista.ipynb) | ✅ 46 % de falsas alarmas: problema detectado |
-| 5c. Clase "otra planta" | Entrenar con ~60 especies más para poder decir "no la conozco" | [08](notebooks/08_otra_planta.ipynb) | 🟡 En curso |
+| 5c. Clase "otra planta" | Entrenar con ~60 especies más para poder decir "no la conozco" | [08](notebooks/08_otra_planta.ipynb) | ✅ Falsas alarmas 46 % → 17,5 % (útiles 76,0 → 72,6 %) |
 | 6. App móvil | Modelo convertido a LiteRT (TFLite), funciona sin conexión | — | ⚪ |
 
 Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, las decisiones, los resultados medidos y lo aprendido.
@@ -94,7 +94,7 @@ Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, la
 
 - **Ñire y lenga** se siguen confundiendo entre sí. Por eso existe la respuesta por género.
 - **Calibración.** Hay errores con confianza alta, por ejemplo un michay tomado por coihue con 91 %. La confianza del modelo no es una probabilidad "honesta".
-- **Conjunto cerrado.** El modelo siempre elige una de sus 15 especies. Ante 10 especies que no conoce, nombró una especie o un género en el 46 % de los casos, y subir el umbral no lo resuelve porque las confianzas de conocidas y desconocidas se superponen. En el notebook 08 se prueba una clase "otra planta", evaluada con especies que el modelo nunca vio.
+- **Conjunto cerrado.** El modelo siempre elige una de sus 15 especies. Ante 10 especies que no conoce, nombró una especie o un género en el 46 % de los casos, y subir el umbral no lo resuelve porque las confianzas de conocidas y desconocidas se superponen. Con la clase "otra planta" (notebook 08) bajó a 17,5 %, pero todavía 1 de cada 6 plantas desconocidas recibe un nombre (parrilla 42 %, maitén 28 %).
 
 ## Cómo usarlo
 
