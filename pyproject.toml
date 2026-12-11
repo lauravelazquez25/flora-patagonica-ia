@@ -31,3 +31,6 @@ Repositorio = "https://github.com/lauravelazquez25/flora-patagonica-ia"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
