@@ -11,3 +11,8 @@ fotos/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Empaquetado (pip install)
+build/
+dist/
+*.egg-info/

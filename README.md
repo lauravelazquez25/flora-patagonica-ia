@@ -33,7 +33,7 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 
 | Área | Herramientas | Para qué se usaron |
 |---|---|---|
-| Lenguaje | **Python 3** | Todo el proyecto: paquete reutilizable en `src/` y notebooks |
+| Lenguaje | **Python 3** | Todo el proyecto: paquete instalable `nativa` (en `src/`) y notebooks |
 | Deep learning | **TensorFlow**, **Keras 3** | Transfer learning con **EfficientNetV2-B0** (ImageNet), aumento de datos, ajuste fino en dos etapas, *early stopping*, pesos por clase y pipeline de imágenes con `tf.data` |
 | Evaluación | **scikit-learn** | Matriz de confusión, precisión, *recall* y reporte por clase |
 | Datos | **pandas**, **NumPy**, **Pillow** | Tablas de fotos, licencias y división de conjuntos; manejo de imágenes (incluida la orientación EXIF de fotos de celular) |
@@ -73,7 +73,7 @@ Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, la
 - **División 70 / 15 / 15 por observación, no por foto.** Una observación suele tener varias fotos de la misma planta. Si una quedara en entrenamiento y otra en prueba, la evaluación sería engañosamente buena (*data leakage*).
 - **Modelo.** EfficientNetV2-B0 preentrenado en ImageNet, con una capa nueva de 15 salidas (softmax). Se entrena en dos etapas: primero solo la capa nueva y después un ajuste fino de las últimas 40 capas. Usa pesos por clase, *early stopping* y semilla fija (42), así que las corridas son reproducibles.
 - **Disciplina de evaluación.** Toda decisión (qué experimento gana, qué umbrales usar) se toma con **validación**. El conjunto de **prueba** se usa una sola vez por decisión, para informar el resultado.
-- **Regla de respuesta** ([`src/respuesta.py`](src/respuesta.py)). Sea *p* el vector de probabilidades:
+- **Regla de respuesta** ([`src/nativa/respuesta.py`](src/nativa/respuesta.py)). Sea *p* el vector de probabilidades:
   1. si la más probable es "otra planta", responde "no la conozco";
   2. si es una invasora, solo la nombra con *p* ≥ 0,86 (si no, "no estoy segura");
   3. si max *p* ≥ 0,65, nombra la especie;
@@ -107,7 +107,7 @@ Modelo con clase "otra planta" y umbrales del notebook 09.
 
 Todo corre en [Google Colab](https://colab.research.google.com) (Archivo → Abrir cuaderno → GitHub), con los datos en tu Google Drive.
 
-1. **Reproducir el proyecto:** corré los notebooks en orden, de `01` a `08`. Los que entrenan (02, 04 y 08) necesitan GPU.
+1. **Reproducir el proyecto:** corré los notebooks en orden, de `01` a `09`. En Colab, cada notebook instala el paquete solo. En tu computadora, instalalo una vez desde la raíz del repo con `pip install -e ".[ml,app]"`. Los que entrenan (02, 04 y 08) necesitan GPU.
 2. **Probar la app:** abrí [`06_prototipo.ipynb`](notebooks/06_prototipo.ipynb). Genera una página web con un enlace público temporal, que se puede abrir desde el celular. En una computadora con el modelo entrenado: `python app/app.py --modelos RUTA/A/modelos`.
 
 ## Estructura del repositorio
@@ -116,7 +116,8 @@ Todo corre en [Google Colab](https://colab.research.google.com) (Archivo → Abr
 ├── data/         lista de especies (no las fotos)
 ├── docs/         plan y memos de cada etapa
 ├── notebooks/    un notebook por etapa, explicado paso a paso
-├── src/          código reutilizable (descarga, datos, entrenamiento, regla de respuesta)
+├── src/nativa/   paquete instalable: descarga, datos, entrenamiento, regla de respuesta
+├── pyproject.toml  dependencias y configuración del paquete
 └── app/          prototipo web (Gradio)
 ```
 
