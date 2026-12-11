@@ -105,7 +105,19 @@ Modelo con clase "otra planta" y umbrales del notebook 09.
 
 ## Cómo usarlo
 
-Todo corre en [Google Colab](https://colab.research.google.com) (Archivo → Abrir cuaderno → GitHub), con los datos en tu Google Drive.
+Todo corre en [Google Colab](https://colab.research.google.com), con los datos en tu Google Drive. El botón **Abrir en Colab** abre la última versión de cada notebook directo desde GitHub. Para guardar tus cambios, usá *Archivo → Guardar una copia en Drive*.
+
+| # | Notebook | Necesita | Abrir |
+|---|---|---|---|
+| [01](notebooks/01_datos.ipynb) | Conseguir y preparar los datos |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/01_datos.ipynb) |
+| [02](notebooks/02_modelo_base.ipynb) | Primer modelo: transfer learning | ⚡ GPU | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/02_modelo_base.ipynb) |
+| [03](notebooks/03_evaluacion.ipynb) | Evaluación honesta del modelo |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/03_evaluacion.ipynb) |
+| [04](notebooks/04_mejoras.ipynb) | Mejorar el modelo donde falla | ⚡ GPU | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/04_mejoras.ipynb) |
+| [05](notebooks/05_respuesta.ipynb) | Responder con honestidad: especie, género o "no estoy segura" |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/05_respuesta.ipynb) |
+| [06](notebooks/06_prototipo.ipynb) | Prototipo web: la primera versión que se puede usar |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/06_prototipo.ipynb) |
+| [07](notebooks/07_fuera_de_lista.ipynb) | ¿Qué hace la app con una planta que no conoce? |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/07_fuera_de_lista.ipynb) |
+| [08](notebooks/08_otra_planta.ipynb) | Enseñarle al modelo a decir "no la conozco" | ⚡ GPU | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/08_otra_planta.ipynb) |
+| [09](notebooks/09_umbrales.ipynb) | Umbrales para el modelo nuevo y una alerta de invasora más exigente |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/09_umbrales.ipynb) |
 
 1. **Reproducir el proyecto:** corré los notebooks en orden, de `01` a `09`. En Colab, cada notebook instala el paquete solo. En tu computadora, instalalo una vez desde la raíz del repo con `pip install -e ".[ml,app]"`. Los que entrenan (02, 04 y 08) necesitan GPU.
 2. **Probar la app:** abrí [`06_prototipo.ipynb`](notebooks/06_prototipo.ipynb). Genera una página web con un enlace público temporal, que se puede abrir desde el celular. En una computadora con el modelo entrenado: `python app/app.py --modelos RUTA/A/modelos`.
