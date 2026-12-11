@@ -1,8 +1,10 @@
 # 🌿 Flora Patagónica IA
 
+[![CI](https://github.com/lauravelazquez25/flora-patagonica-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/lauravelazquez25/flora-patagonica-ia/actions/workflows/ci.yml)
+
 Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usando redes neuronales y *transfer learning*.
 
-> **Estado:** en desarrollo · Etapa 5: prototipo web funcionando. En curso: enseñarle al modelo a decir "no la conozco".
+> **Estado:** en desarrollo · Etapa 5 completa: prototipo web que reconoce 15 especies, dice "no la conozco" ante plantas que no aprendió y avisa con cuidado cuando ve una invasora. El código está ordenado en un paquete con tests y chequeos automáticos. Próximo paso: publicar el modelo y la demo en Hugging Face.
 
 ## Qué hace distinto este proyecto
 
@@ -42,9 +44,10 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | Aplicación | **Gradio** | Prototipo web: subir o sacar una foto y obtener la respuesta, con enlace público para probar desde el celular |
 | Entorno | **Google Colab** (GPU T4), **Google Drive**, **Jupyter** | Entrenamiento con GPU, almacenamiento persistente, notebooks explicados paso a paso |
 | Control de versiones | **Git**, **GitHub** | Una rama y un *pull request* por etapa, con historial documentado |
+| Calidad de código | **pytest**, **ruff**, **GitHub Actions** | Tests de la regla de respuesta, las métricas y la división de datos (sin fuga entre conjuntos); estilo de código; chequeos automáticos en cada *pull request* |
 | Próximamente | **LiteRT** (ex TensorFlow Lite) | Modelo en el celular, sin conexión |
 
-**Técnicas de ML aplicadas:** *transfer learning* y *fine-tuning*; división por observación para evitar *data leakage*; experimentos controlados (una variable por vez, semilla fija); selección de modelo y umbrales solo con validación; clasificación jerárquica (especie / género / "no sé"); métricas orientadas al uso (cobertura vs. acierto); evaluación de conjunto abierto (*open-set*) con especies nunca vistas.
+**Técnicas de ML aplicadas:** *transfer learning* y *fine-tuning*; división por observación para evitar *data leakage*; experimentos controlados (una variable por vez, semilla fija); selección de modelo y umbrales solo con validación; clasificación jerárquica (especie / género / "no sé"); métricas orientadas al uso (cobertura vs. acierto); evaluación de conjunto abierto (*open-set*) con especies nunca vistas; clase de rechazo ("otra planta") y umbral específico para alertas de alto costo (invasoras).
 
 ## Especies de la primera versión
 
@@ -121,6 +124,15 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 
 1. **Reproducir el proyecto:** corré los notebooks en orden, de `01` a `09`. En Colab, cada notebook instala el paquete solo. En tu computadora, instalalo una vez desde la raíz del repo con `pip install -e ".[ml,app]"`. Los que entrenan (02, 04 y 08) necesitan GPU.
 2. **Probar la app:** abrí [`06_prototipo.ipynb`](notebooks/06_prototipo.ipynb). Genera una página web con un enlace público temporal, que se puede abrir desde el celular. En una computadora con el modelo entrenado: `python app/app.py --modelos RUTA/A/modelos`.
+3. **Modificar el código:** instalá el paquete con las herramientas de desarrollo y corré los mismos chequeos que GitHub corre en cada *pull request*:
+
+   ```bash
+   pip install -e ".[dev]"
+   ruff check .   # estilo y errores comunes
+   pytest         # tests (no necesitan TensorFlow ni las fotos)
+   ```
+
+   Antes de subir un notebook, borrá sus salidas (en Colab, menú *Edit → Clear all outputs*). Un test lo verifica, porque las salidas pueden incluir fotos de iNaturalist sin su atribución.
 
 ## Estructura del repositorio
 
@@ -128,9 +140,11 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 ├── data/         lista de especies (no las fotos)
 ├── docs/         plan y memos de cada etapa
 ├── notebooks/    un notebook por etapa, explicado paso a paso
-├── src/nativa/   paquete instalable: descarga, datos, entrenamiento, regla de respuesta
-├── pyproject.toml  dependencias y configuración del paquete
-└── app/          prototipo web (Gradio)
+├── src/nativa/   paquete instalable: descarga, datos, entrenamiento, evaluación, regla de respuesta
+├── tests/        tests con pytest
+├── app/          prototipo web (Gradio)
+├── .github/workflows/  chequeos automáticos (ruff + pytest) en cada pull request
+└── pyproject.toml  dependencias y configuración del paquete, de ruff y de pytest
 ```
 
 ## Datos y créditos
