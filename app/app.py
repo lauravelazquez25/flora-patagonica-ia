@@ -7,6 +7,8 @@ Usa exactamente lo que medimos en los notebooks:
 Cómo correrlo:
 - En Colab: notebook `06_prototipo.ipynb`.
 - En una computadora:  python app/app.py --modelos RUTA/A/modelos [--compartir]
+- En Hugging Face Spaces: el notebook `10_publicar.ipynb` copia este archivo al Space
+  (como `prototipo.py`) junto con `space/app.py`, que baja el modelo del Hub.
 """
 
 from __future__ import annotations
@@ -62,11 +64,11 @@ def preparar_imagen(imagen: Image.Image, tamano) -> np.ndarray:
 
 
 class Clasificador:
-    def __init__(self, carpeta_modelos: Path):
+    def __init__(self, carpeta_modelos: Path, ruta_especies: Path | None = None):
         import keras
         self.config = cargar_config(carpeta_modelos)
         self.modelo = keras.models.load_model(Path(carpeta_modelos) / self.config['modelo'])
-        self.especies = cargar_especies()
+        self.especies = cargar_especies(ruta_especies) if ruta_especies else cargar_especies()
 
     def predecir(self, imagen: Image.Image) -> tuple[dict, dict]:
         """Devuelve (respuesta de la regla, probabilidades por clase)."""
@@ -116,9 +118,9 @@ def armar_interfaz(clasificador: Clasificador):
         nota = "Si tu planta no está en la lista, intento decirte que no la conozco, aunque a veces me equivoco."
     else:
         nota = "Si tu planta no está en la lista, igual va a contestar alguna de estas, así que tomalo con cuidado."
-    with gr.Blocks(title='Flora patagónica') as demo:
+    with gr.Blocks(title='Nativa · flora patagónica') as demo:
         gr.Markdown(
-            "# 🌱 ¿Qué planta es?\n"
+            "# 🌱 Nativa · ¿qué planta es?\n"
             "Prototipo para reconocer flora del bosque andino y la estepa patagónica.\n\n"
             f"Conoce **{len(especies)} especies**: {nombres}. " + nota
         )
