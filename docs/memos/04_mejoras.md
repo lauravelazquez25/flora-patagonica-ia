@@ -1,4 +1,4 @@
-# Bitácora · Etapa 4: mejoras
+# Memo · Etapa 4: mejoras
 
 Notebook: [`04_mejoras.ipynb`](../../notebooks/04_mejoras.ipynb) · 10 de diciembre de 2026
 

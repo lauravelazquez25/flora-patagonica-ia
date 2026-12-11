@@ -1,4 +1,4 @@
-# Bitácora · Etapas 5b y 5c: plantas que la app no conoce
+# Memo · Etapas 5b y 5c: plantas que la app no conoce
 
 Notebooks: [`07_fuera_de_lista.ipynb`](../../notebooks/07_fuera_de_lista.ipynb) y [`08_otra_planta.ipynb`](../../notebooks/08_otra_planta.ipynb) · 10 y 11 de diciembre de 2026
 

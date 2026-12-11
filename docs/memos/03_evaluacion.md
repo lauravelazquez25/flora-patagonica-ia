@@ -1,4 +1,4 @@
-# Bitácora · Etapa 3: evaluación
+# Memo · Etapa 3: evaluación
 
 Notebook: [`03_evaluacion.ipynb`](../../notebooks/03_evaluacion.ipynb) · 10 de diciembre de 2026
 

@@ -1,4 +1,4 @@
-# Bitácora · Etapa 5a: prototipo web
+# Memo · Etapa 5a: prototipo web
 
 Notebook: [`06_prototipo.ipynb`](../../notebooks/06_prototipo.ipynb) · 10 de diciembre de 2026
 
@@ -23,7 +23,7 @@ Notebook: [`06_prototipo.ipynb`](../../notebooks/06_prototipo.ipynb) · 10 de di
 - Dos aciertos son una anécdota, no una evidencia. Además son dos de las especies más fáciles (89 % y 92 % en la matriz de confusión).
 - La mutisia reconocida casi sin flor sugiere que el modelo aprendió algo de las hojas.
 - Una confianza de 100 % no es una garantía.
-- La prueba más importante es mostrarle **algo que no está en la lista**. Eso llevó a la etapa 5b ([bitácora 07](07_otra_planta.md)).
+- La prueba más importante es mostrarle **algo que no está en la lista**. Eso llevó a la etapa 5b ([memo 07](07_otra_planta.md)).
 
 ## Mis notas
 

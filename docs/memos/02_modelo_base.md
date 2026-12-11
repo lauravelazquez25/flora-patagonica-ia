@@ -1,4 +1,4 @@
-# Bitácora · Etapa 2: modelo base
+# Memo · Etapa 2: modelo base
 
 Notebook: [`02_modelo_base.ipynb`](../../notebooks/02_modelo_base.ipynb) · 4 de diciembre de 2026
 

@@ -1,4 +1,4 @@
-# Bitácora · Etapa 4B: respuesta por especie, género o "no estoy segura"
+# Memo · Etapa 4B: respuesta por especie, género o "no estoy segura"
 
 Notebook: [`05_respuesta.ipynb`](../../notebooks/05_respuesta.ipynb) · 10 de diciembre de 2026
 

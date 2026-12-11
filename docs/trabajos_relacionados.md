@@ -49,7 +49,7 @@ App gratuita hecha por el equipo de [iNaturalist](https://www.inaturalist.org), 
 - Se usa en el sitio y la app Biolens, que funciona sin conexión con el modelo en TFLite.
 - Publicaron el conjunto de datos en Zenodo. El artículo no enlaza el código ni los pesos del modelo.
 
-## Tarea para la bitácora: comparar con Seek
+## Tarea para el memo: comparar con Seek
 
 Probá Seek con **las mismas fotos** que usaste en el prototipo (notebook 06) y anotá:
 

@@ -1,4 +1,4 @@
-# Bitácora · Etapa 1: datos
+# Memo · Etapa 1: datos
 
 Notebook: [`01_datos.ipynb`](../../notebooks/01_datos.ipynb) · 4 de diciembre de 2026
 
