@@ -4,7 +4,7 @@
 
 Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usando redes neuronales y *transfer learning*.
 
-> **Estado:** en desarrollo · Etapa 5 completa: prototipo web que reconoce 15 especies, dice "no la conozco" ante plantas que no aprendió y avisa con cuidado cuando ve una invasora. El código está ordenado en un paquete con tests y chequeos automáticos. En curso: publicar el modelo y la demo en Hugging Face.
+> **Estado:** en desarrollo · Etapa 5 completa: prototipo web que reconoce 15 especies, dice "no la conozco" ante plantas que no aprendió y avisa con cuidado cuando ve una invasora. El código está ordenado en un paquete con tests y chequeos automáticos. El modelo ya está publicado en Hugging Face; en curso: la demo que corre en el navegador.
 
 ## Qué hace distinto este proyecto
 
@@ -45,7 +45,8 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | Entorno | **Google Colab** (GPU T4), **Google Drive**, **Jupyter** | Entrenamiento con GPU, almacenamiento persistente, notebooks explicados paso a paso |
 | Control de versiones | **Git**, **GitHub** | Una rama y un *pull request* por etapa, con historial documentado |
 | Calidad de código | **pytest**, **ruff**, **GitHub Actions** | Tests de la regla de respuesta, las métricas y la división de datos (sin fuga entre conjuntos); estilo de código; chequeos automáticos en cada *pull request* |
-| Próximamente | **LiteRT** (ex TensorFlow Lite) | Modelo en el celular, sin conexión |
+| En el navegador | **LiteRT** (ex TensorFlow Lite), **LiteRT.js**, **JavaScript** | Modelo convertido a `.tflite` (float16) que corre en el dispositivo: la demo no necesita servidor y la foto no sale del celular. Mismo formato para la futura app móvil |
+| Publicación | **Hugging Face Hub** | Repo del modelo con ficha (*model card*) y créditos de cada foto; demo como Space estático |
 
 **Técnicas de ML aplicadas:** *transfer learning* y *fine-tuning*; división por observación para evitar *data leakage*; experimentos controlados (una variable por vez, semilla fija); selección de modelo y umbrales solo con validación; clasificación jerárquica (especie / género / "no sé"); métricas orientadas al uso (cobertura vs. acierto); evaluación de conjunto abierto (*open-set*) con especies nunca vistas; clase de rechazo ("otra planta") y umbral específico para alertas de alto costo (invasoras).
 
@@ -66,8 +67,10 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | 5b. Plantas desconocidas | Qué responde ante 10 especies que no conoce | [07](notebooks/07_fuera_de_lista.ipynb) | ✅ 46 % de falsas alarmas: problema detectado |
 | 5c. Clase "otra planta" | Entrenar con ~60 especies más para poder decir "no la conozco" | [08](notebooks/08_otra_planta.ipynb) | ✅ Falsas alarmas 46 % → 17,5 % (útiles 76,0 → 72,6 %) |
 | 5d. Umbrales y alerta de invasora | Elegir de nuevo los umbrales y exigir más confianza para avisar "invasora" | [09](notebooks/09_umbrales.ipynb) | ✅ Precisión de la alerta 94,8 → 97,7 % |
-| 5e. Publicación | Modelo (con ficha y créditos de cada foto) y demo permanente en Hugging Face | [10](notebooks/10_publicar.ipynb) | 🟡 Preparado |
-| 6. App móvil | Modelo convertido a LiteRT (TFLite), funciona sin conexión | — | ⚪ |
+| 5e. Publicación del modelo | Modelo con ficha y créditos de cada foto en Hugging Face | [10](notebooks/10_publicar.ipynb) | ✅ Publicado |
+| [11](notebooks/11_litert.ipynb) | El modelo en el navegador: LiteRT y la demo pública |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/11_litert.ipynb) |
+| 5f. Demo en el navegador | Modelo convertido a LiteRT; la demo corre en el dispositivo (Space estático gratis) | [11](notebooks/11_litert.ipynb) | 🟡 Preparado |
+| 6. App móvil | App sin conexión con el mismo modelo LiteRT | — | ⚪ |
 
 Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, las decisiones, los resultados medidos y lo aprendido.
 
@@ -124,14 +127,15 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 | [09](notebooks/09_umbrales.ipynb) | Umbrales para el modelo nuevo y una alerta de invasora más exigente |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/09_umbrales.ipynb) |
 | [10](notebooks/10_publicar.ipynb) | Publicar el modelo y la demo en Hugging Face |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/10_publicar.ipynb) |
 
-1. **Reproducir el proyecto:** corré los notebooks en orden, de `01` a `09` (el `10` publica en Hugging Face). En Colab, cada notebook instala el paquete solo. En tu computadora, instalalo una vez desde la raíz del repo con `pip install -e ".[ml,app]"`. Los que entrenan (02, 04 y 08) necesitan GPU.
-2. **Probar la app:** abrí [`06_prototipo.ipynb`](notebooks/06_prototipo.ipynb). Genera una página web con un enlace público temporal, que se puede abrir desde el celular. En una computadora con el modelo entrenado: `python app/app.py --modelos RUTA/A/modelos`.
+1. **Reproducir el proyecto:** corré los notebooks en orden, de `01` a `09` (el `10` y el `11` publican en Hugging Face). En Colab, cada notebook instala el paquete solo. En tu computadora, instalalo una vez desde la raíz del repo con `pip install -e ".[ml,app]"`. Los que entrenan (02, 04 y 08) necesitan GPU.
+2. **Probar la app:** la demo pública corre en el navegador: [huggingface.co/spaces/lauvelazquez/nativa](https://huggingface.co/spaces/lauvelazquez/nativa). Para el prototipo con Gradio, abrí [`06_prototipo.ipynb`](notebooks/06_prototipo.ipynb). Genera una página web con un enlace público temporal, que se puede abrir desde el celular. En una computadora con el modelo entrenado: `python app/app.py --modelos RUTA/A/modelos`.
 3. **Modificar el código:** instalá el paquete con las herramientas de desarrollo y corré los mismos chequeos que GitHub corre en cada *pull request*:
 
    ```bash
    pip install -e ".[dev]"
    ruff check .   # estilo y errores comunes
    pytest         # tests (no necesitan TensorFlow ni las fotos)
+   node --test 'web/pruebas/*.test.js'   # la demo web responde igual que Python
    ```
 
    Antes de subir un notebook, borrá sus salidas (en Colab, menú *Edit → Clear all outputs*). Un test lo verifica, porque las salidas pueden incluir fotos de iNaturalist sin su atribución.
@@ -145,7 +149,9 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 ├── src/nativa/   paquete instalable: descarga, datos, entrenamiento, evaluación, regla de respuesta
 ├── tests/        tests con pytest
 ├── app/          prototipo web (Gradio)
-├── space/        demo de Hugging Face: plantillas que completa el notebook 10
+├── web/          demo que corre en el navegador (LiteRT.js), con sus tests
+├── space/        ficha del Space estático de Hugging Face
+├── scripts/      genera los casos que comparan la demo web con Python
 ├── .github/workflows/  chequeos automáticos (ruff + pytest) en cada pull request
 └── pyproject.toml  dependencias y configuración del paquete, de ruff y de pytest
 ```

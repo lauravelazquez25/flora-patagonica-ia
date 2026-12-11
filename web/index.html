@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nativa · flora patagónica</title>
+  <meta name="description" content="Reconocé plantas nativas de la Patagonia con una foto. El modelo corre en tu dispositivo: la foto no sale de tu celular.">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #FBFAF1; --tarjeta: #FFFFFF; --texto: #1C2A22; --suave: #5B6B60;
+      --marca: #1F4D3A; --hoja: #6F8A2E; --flor: #F5B820; --borde: #DDE3D0; --alerta: #9A3412; --alerta-fondo: #FFF1E6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --fondo: #111A15; --tarjeta: #18241D; --texto: #E8EDE4; --suave: #A9B7AC;
+        --marca: #9BB54A; --hoja: #9BB54A; --borde: #2C3B31; --alerta: #FDBA74; --alerta-fondo: #3A2414;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 Inter, system-ui, sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    header img { width: 56px; height: 56px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-size: 2rem; margin: 0; color: var(--marca); line-height: 1.1; }
+    h1 small { display: block; font-family: Inter, sans-serif; font-size: .95rem; font-weight: 400; color: var(--suave); }
+    h2 { font-family: Fraunces, Georgia, serif; margin: 0 0 6px; }
+    p { margin: 8px 0; }
+    .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 16px; margin-top: 16px; }
+    .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.boton { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px;
+      border-radius: 12px; font-weight: 600; cursor: pointer; text-align: center; }
+    label.principal { background: var(--marca); color: var(--fondo); }
+    label.secundario { border: 2px solid var(--marca); color: var(--marca); }
+    label.boton:has(input:disabled) { opacity: .45; cursor: wait; }
+    input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .estado { color: var(--suave); font-size: .92rem; min-height: 1.5em; }
+    .estado.error { color: var(--alerta); }
+    .estado.listo { color: var(--hoja); }
+    #vista { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: var(--borde); }
+    .alerta { background: var(--alerta-fondo); color: var(--alerta); padding: 8px 12px; border-radius: 10px; }
+    #top3 { list-style: none; padding: 0; margin: 12px 0 0; }
+    #top3 li { display: grid; grid-template-columns: minmax(0, 9em) 1fr 3.2em; gap: 10px; align-items: center; margin: 6px 0; font-size: .95rem; }
+    .barra { height: 10px; background: var(--borde); border-radius: 5px; overflow: hidden; }
+    .barra span { display: block; height: 100%; background: var(--hoja); }
+    .nota { color: var(--suave); font-size: .88rem; }
+    a { color: var(--hoja); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icono.svg" alt="">
+    <h1>Nativa <small>flora patagónica</small></h1>
+  </header>
+  <p>Sacá una foto de una planta del bosque andino o la estepa y Nativa intenta decirte cuál es. Conoce <strong id="cantidad">15</strong> especies: <span id="especies">…</span>.</p>
+
+  <section class="tarjeta">
+    <div class="botones">
+      <label class="boton principal">📷 Sacar foto<input id="foto" type="file" accept="image/*" capture="environment" disabled></label>
+      <label class="boton secundario">🖼️ Elegir foto<input id="galeria" type="file" accept="image/*" disabled></label>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">Cargando…</p>
+    <img id="vista" alt="Tu foto" hidden>
+  </section>
+
+  <section id="resultado" class="tarjeta" hidden aria-live="polite">
+    <div id="respuesta"></div>
+    <ol id="top3" aria-label="Las 3 más probables"></ol>
+  </section>
+
+  <section class="tarjeta nota">
+    <p>⚠️ <strong>Es una ayuda, no un veredicto.</strong> En las pruebas acertó el <span id="acierto">94 %</span> de las veces que nombró una especie, y a veces se equivoca muy segura. Ante la duda, mirá la hoja y la flor de cerca o consultá a alguien que sepa. No la uses para decidir si una planta es comestible, medicinal o tóxica.</p>
+    <p>🔒 <strong>Tu foto no sale de tu dispositivo:</strong> el modelo se baja una vez (unos 12 MB) y corre acá mismo, sin servidor.</p>
+    <p>Proyecto gratuito y sin fines de lucro. <a href="https://huggingface.co/lauvelazquez/nativa-flora-patagonica">Modelo, resultados y créditos de las fotos</a> · <a href="https://github.com/lauravelazquez25/flora-patagonica-ia">Código</a></p>
+  </section>
+</main>
+<script type="module" src="nativa.js"></script>
+</body>
+</html>
