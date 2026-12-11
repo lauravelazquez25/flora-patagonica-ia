@@ -12,7 +12,7 @@ Ya existen apps excelentes para reconocer plantas, como Seek (iNaturalist) o Pl@
 2. **Alerta de invasoras, con cuidado.** Avisa cuando la planta es una invasora (rosa mosqueta, retama). Además mide cuántas veces confunde una nativa con una invasora, porque ese error puede terminar en arrancar una planta que había que proteger.
 3. **Honesto con la duda, con números.** Responde la especie, el género (*Nothofagus*, *Berberis*) o "no estoy segura". Los umbrales se eligieron en validación exigiendo un acierto ≥ 90 % al nombrar especie, y se informan los aciertos medidos en prueba.
 4. **Mide lo que no sabe.** Evaluamos qué responde ante plantas que no están en la lista (46 % de falsas alarmas) y lo publicamos. Ahora estamos probando una solución, evaluada con especies que el modelo nunca vio.
-5. **Abierto y en español, para aprender.** Cada decisión, cada experimento y cada error están explicados en notebooks y bitácoras, para que cualquiera pueda reproducirlo o usarlo como material de estudio.
+5. **Abierto y en español, para aprender.** Cada decisión, cada experimento y cada error están explicados en notebooks y memos, para que cualquiera pueda reproducirlo o usarlo como material de estudio.
 6. **Sin señal** *(planificado, etapa 6)*. El objetivo es que funcione en el celular sin conexión, porque en la estepa y en la cordillera muchas veces no hay datos móviles.
 
 Para el detalle de qué hacen los otros proyectos y apps, ver [`docs/trabajos_relacionados.md`](docs/trabajos_relacionados.md).
@@ -64,7 +64,7 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | 5c. Clase "otra planta" | Entrenar con ~60 especies más para poder decir "no la conozco" | [08](notebooks/08_otra_planta.ipynb) | 🟡 En curso |
 | 6. App móvil | Modelo convertido a LiteRT (TFLite), funciona sin conexión | — | ⚪ |
 
-Cada etapa tiene su bitácora de aprendizaje en [`docs/bitacora/`](docs/bitacora/).
+Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, las decisiones, los resultados medidos y lo aprendido.
 
 ## Método, en breve
 
@@ -107,7 +107,7 @@ Todo corre en [Google Colab](https://colab.research.google.com) (Archivo → Abr
 
 ```
 ├── data/         lista de especies (no las fotos)
-├── docs/         plan y bitácora de aprendizaje por etapa
+├── docs/         plan y memos de cada etapa
 ├── notebooks/    un notebook por etapa, explicado paso a paso
 ├── src/          código reutilizable (descarga, datos, entrenamiento, regla de respuesta)
 └── app/          prototipo web (Gradio)
