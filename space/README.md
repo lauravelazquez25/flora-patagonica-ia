@@ -16,6 +16,8 @@ models:
 
 Sacá o elegí una foto y Nativa intenta decirte qué planta es. Conoce **15 especies** del bosque andino y la estepa patagónica.
 
+🌲 Conoce **flora silvestre**: no plantas de interior ni de jardín. Con esas puede equivocarse, y muy segura.
+
 - Si duda entre especies muy parecidas, contesta el **género** (por ejemplo, *Nothofagus*).
 - Si no está segura, muestra las **3 opciones más probables**.
 - Si la planta no se parece a ninguna de las que aprendió, contesta **"no la conozco"**.

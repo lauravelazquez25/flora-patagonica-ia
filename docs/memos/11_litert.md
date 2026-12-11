@@ -33,11 +33,28 @@ Notebook: [`11_litert.ipynb`](../../notebooks/11_litert.ipynb) · 11 de diciembr
 
 ## Resultados
 
-_Pendiente: comparación float16/float32 en validación, formato elegido y si la demo respondió igual a las 3 fotos de control._
+Comparación en 600 fotos de validación (2026-12-11):
+
+| | Diferencia máxima | Diferencia media | Mismo top-1 | Misma respuesta | MB |
+|---|---|---|---|---|---|
+| float32 | 3,2 × 10⁻⁶ | 5,7 × 10⁻⁸ | 100 % | 100 % | 23,5 |
+| float16 | 6,0 × 10⁻³ | 1,1 × 10⁻⁴ | 100 % | 100 % | **11,9** |
+
+- **Se eligió float16**: pesa la mitad y no cambió ninguna respuesta.
+- Fotos de control (`.tflite`):
+  - una lenga → **"No la conozco"** (Otra planta 45 %, Ñire 23 %, Lenga 10 %);
+  - un amancay → Amancay 99 %;
+  - una mutisia → Mutisia 100 %.
+  - La lenga es un error **del modelo**, no de la conversión: el `.keras` responde lo mismo. Es parte del 2,8 % de plantas conocidas que van a parar a "otra planta" (notebook 08).
+- **Demo publicada** en `huggingface.co/spaces/lauvelazquez/nativa` como Space estático.
+- Al probarla con una **planta de interior**, el modelo puede nombrar una especie con mucha confianza. La demo ahora avisa que solo conoce flora silvestre patagónica. La solución de fondo, calibrar el modelo, queda como trabajo futuro.
 
 ## Aprendizajes
 
-_Pendiente._
+- **Convertir no es gratis, pero se puede medir.** El criterio para float16 se fijó antes de mirar, y la comparación se hizo sobre la respuesta que ve la persona, no solo sobre los números.
+- **Sin la comparación, un error de conversión habría pasado inadvertido.** El NaN de la primera conversión lo encontró un test, no la página.
+- **Un servicio gratuito puede cambiar sus reglas.** El plan B (la demo estática) terminó siendo mejor: es gratis, más privada y adelanta la app móvil.
+- **Probar con casos reales encuentra lo que los conjuntos de prueba no tienen.** Las plantas de interior no estaban en ningún conjunto, y el modelo responde con una seguridad que no merece.
 
 ## Mis notas
 
