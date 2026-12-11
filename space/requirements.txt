@@ -1,0 +1,4 @@
+# Mismas versiones que el Colab donde se publicó (las completa el notebook 10).
+tensorflow==__TENSORFLOW__
+keras==__KERAS__
+nativa @ git+https://github.com/lauravelazquez25/flora-patagonica-ia.git@__COMMIT__
