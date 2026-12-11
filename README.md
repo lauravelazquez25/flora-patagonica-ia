@@ -9,7 +9,7 @@ Reconocimiento de plantas autóctonas de la Patagonia a partir de una foto, usan
 Ya existen apps excelentes para reconocer plantas, como Seek (iNaturalist) o Pl@ntNet, con miles de especies de todo el mundo. Este proyecto no compite en cobertura. Su apuesta es otra:
 
 1. **Pensado para la Patagonia.** Elige especies de bosque andino y estepa, con nombres comunes regionales y fotos de la región (latitud −56° a −37°). Las apps generalistas cubren el mundo entero y no priorizan la flora local.
-2. **Alerta de invasoras, con cuidado.** Avisa cuando la planta es una invasora (rosa mosqueta, retama). Además mide cuántas veces confunde una nativa con una invasora, porque ese error puede terminar en arrancar una planta que había que proteger.
+2. **Alerta de invasoras, con cuidado.** Avisa cuando la planta es una invasora (rosa mosqueta, retama). Como confundir una nativa con una invasora puede terminar en arrancar una planta que había que proteger, a la alerta se le exige más confianza que al resto: en prueba acierta el 97,7 % de las veces que avisa.
 3. **Honesto con la duda, con números.** Responde la especie, el género (*Nothofagus*, *Berberis*) o "no estoy segura". Los umbrales se eligieron en validación exigiendo un acierto ≥ 90 % al nombrar especie, y se informan los aciertos medidos en prueba.
 4. **Mide lo que no sabe.** Evaluamos qué responde ante plantas que no están en la lista y lo publicamos. Con una clase "otra planta" las falsas alarmas bajaron de 46 % a 17,5 %, medido con 10 especies que el modelo nunca vio.
 5. **Abierto y en español, para aprender.** Cada decisión, cada experimento y cada error están explicados en notebooks y memos, para que cualquiera pueda reproducirlo o usarlo como material de estudio.
@@ -62,6 +62,7 @@ La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de p
 | 5a. Prototipo web | Página con Gradio que usa el modelo y la regla tal como se midieron | [06](notebooks/06_prototipo.ipynb) | ✅ Funcionando |
 | 5b. Plantas desconocidas | Qué responde ante 10 especies que no conoce | [07](notebooks/07_fuera_de_lista.ipynb) | ✅ 46 % de falsas alarmas: problema detectado |
 | 5c. Clase "otra planta" | Entrenar con ~60 especies más para poder decir "no la conozco" | [08](notebooks/08_otra_planta.ipynb) | ✅ Falsas alarmas 46 % → 17,5 % (útiles 76,0 → 72,6 %) |
+| 5d. Umbrales y alerta de invasora | Elegir de nuevo los umbrales y exigir más confianza para avisar "invasora" | [09](notebooks/09_umbrales.ipynb) | ✅ Precisión de la alerta 94,8 → 97,7 % |
 | 6. App móvil | Modelo convertido a LiteRT (TFLite), funciona sin conexión | — | ⚪ |
 
 Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, las decisiones, los resultados medidos y lo aprendido.
@@ -73,28 +74,34 @@ Cada etapa tiene su memo en [`docs/memos/`](docs/memos/), con lo que se hizo, la
 - **Modelo.** EfficientNetV2-B0 preentrenado en ImageNet, con una capa nueva de 15 salidas (softmax). Se entrena en dos etapas: primero solo la capa nueva y después un ajuste fino de las últimas 40 capas. Usa pesos por clase, *early stopping* y semilla fija (42), así que las corridas son reproducibles.
 - **Disciplina de evaluación.** Toda decisión (qué experimento gana, qué umbrales usar) se toma con **validación**. El conjunto de **prueba** se usa una sola vez por decisión, para informar el resultado.
 - **Regla de respuesta** ([`src/respuesta.py`](src/respuesta.py)). Sea *p* el vector de probabilidades:
-  1. si max *p* ≥ 0,65, nombra la especie;
-  2. si no, y la especie más probable pertenece a un género agrupado cuya probabilidad sumada es ≥ 0,80, nombra el género;
-  3. si no, responde "no estoy segura" y muestra las 3 más probables.
+  1. si la más probable es "otra planta", responde "no la conozco";
+  2. si es una invasora, solo la nombra con *p* ≥ 0,86 (si no, "no estoy segura");
+  3. si max *p* ≥ 0,65, nombra la especie;
+  4. si no, y la especie más probable pertenece a un género agrupado cuya probabilidad sumada es ≥ 0,85, nombra el género;
+  5. si no, responde "no estoy segura" y muestra las 3 más probables.
 
-  Los umbrales se eligieron en validación exigiendo un acierto ≥ 90 % al nombrar especie y ≥ 95 % al nombrar género.
+  Los umbrales se eligieron en validación ([notebook 09](notebooks/09_umbrales.ipynb)) exigiendo un acierto ≥ 90 % al nombrar especie, ≥ 95 % al nombrar género y ≥ 97 % al dar la alerta de invasora.
 - **Métrica principal: "respuestas útiles y correctas".** Es la fracción de fotos con una respuesta de especie o de género que además es correcta. La exactitud sola no alcanza: una app que responde "no sé" a todo nunca se equivoca, pero no sirve.
 
 ## Resultados actuales (conjunto de prueba)
 
+Modelo con clase "otra planta" y umbrales del notebook 09.
+
 | | Valor |
 |---|---|
-| Exactitud (15 clases, sin umbral) | 82,3 % |
-| Responde especie / género / "no estoy segura" | 77,0 % / 4,6 % / 18,5 % |
-| Acierto cuando nombra especie | 93,1 % |
-| Acierto cuando nombra género | 95,9 % |
-| Respuestas útiles y correctas | 76,0 % |
+| Acierto cuando nombra especie | 94,3 % |
+| Acierto cuando nombra género | 96,2 % |
+| "No estoy segura" / "no la conozco" (15 conocidas) | 22,3 % / 2,8 % |
+| Respuestas útiles y correctas | 70,7 % |
+| Alerta de invasora: precisión / detección | 97,7 % / 66,7 % |
+| Falsas alarmas con 10 especies nunca vistas | 15,0 % |
 
 **Limitaciones conocidas:**
 
 - **Ñire y lenga** se siguen confundiendo entre sí. Por eso existe la respuesta por género.
 - **Calibración.** Hay errores con confianza alta, por ejemplo un michay tomado por coihue con 91 %. La confianza del modelo no es una probabilidad "honesta".
-- **Conjunto cerrado.** El modelo siempre elige una de sus 15 especies. Ante 10 especies que no conoce, nombró una especie o un género en el 46 % de los casos, y subir el umbral no lo resuelve porque las confianzas de conocidas y desconocidas se superponen. Con la clase "otra planta" (notebook 08) bajó a 17,5 %, pero todavía 1 de cada 6 plantas desconocidas recibe un nombre (parrilla 42 %, maitén 28 %).
+- **Conjunto cerrado.** El modelo siempre elige una de sus 15 especies. Ante 10 especies que no conoce, nombró una especie o un género en el 46 % de los casos, y subir el umbral no lo resuelve porque las confianzas de conocidas y desconocidas se superponen. Con la clase "otra planta" (notebook 08) y los umbrales del notebook 09 bajó a 15,0 %, pero todavía 1 de cada 7 plantas desconocidas recibe un nombre (parrilla y maitén son las que más engañan).
+- **Detección de invasoras.** La alerta pide mucha confianza, así que 1 de cada 3 fotos de rosa mosqueta o retama recibe "no estoy segura" (la invasora aparece entre las 3 opciones). Incluso sin ese umbral, 1 de cada 4 no se reconocía.
 
 ## Cómo usarlo
 
