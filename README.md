@@ -176,7 +176,7 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 - **App móvil sin conexión.** Lo más difícil ya está hecho: el modelo convertido a LiteRT (`modelo_otra.tflite`, 11,9 MB) está publicado y verificado contra el original. Falta la app (Android primero) con la misma regla de respuesta y sus tests de paridad.
 - **Calibración** (*temperature scaling*). Hoy el modelo a veces se equivoca muy seguro, como con plantas de interior. Calibrarlo haría que "90 % de confianza" signifique de verdad acertar 9 de cada 10.
 - **Un examen nuevo de plantas nunca vistas.** Las 10 especies del notebook 07 ya se usaron para decidir. Para seguir ajustando hace falta otro conjunto, que no se haya mirado.
-- **Más especies y una ficha por especie:** nombre en mapudungun, cómo distinguirla de las parecidas y qué hacer con las invasoras.
+- **Más especies y una ficha por especie:** cómo distinguirla de las parecidas y qué hacer con las invasoras.
 - **Aportar a la ciencia ciudadana:** registrar observaciones sin conexión y subirlas a iNaturalist.
 
 ## Datos y créditos
