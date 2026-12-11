@@ -13,6 +13,8 @@ Ya existen apps que reconocen plantas, como iNaturalist o Pl@ntNet. Este proyect
 - **Ser honesto con la duda:** responder por género o decir "no estoy segura" antes que inventar.
 - **Aprender**, documentando cada paso para que cualquiera pueda reproducirlo.
 
+¿Y en qué se diferencia de Seek, Pl@ntNet u otros proyectos parecidos? Está comparado en [`docs/trabajos_relacionados.md`](docs/trabajos_relacionados.md).
+
 La app va a ser **siempre gratuita y sin fines de lucro**. Es una decisión de principios y también una condición de los datos: la mayoría de las fotos tienen licencia CC BY-NC.
 
 ## Especies de la primera versión
