@@ -2,8 +2,6 @@
 
 Notebook: [`11_litert.ipynb`](../../notebooks/11_litert.ipynb) · 11 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Por qué
 
 - Hugging Face dejó de alojar gratis Spaces de Gradio (memo 10). Los Spaces **estáticos** siguen gratis.
@@ -55,17 +53,3 @@ Comparación en 600 fotos de validación (2026-12-11):
 - **Sin la comparación, un error de conversión habría pasado inadvertido.** El NaN de la primera conversión lo encontró un test, no la página.
 - **Un servicio gratuito puede cambiar sus reglas.** El plan B (la demo estática) terminó siendo mejor: es gratis, más privada y adelanta la app móvil.
 - **Probar con casos reales encuentra lo que los conjuntos de prueba no tienen.** Las plantas de interior no estaban en ningún conjunto, y el modelo responde con una seguridad que no merece.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Inferencia en el dispositivo (*on-device*):**
-- **Cuantización (float16):**
-- **Paridad entre implementaciones (Python y JavaScript):**
-
-### Preguntas para reflexionar
-
-1. ¿Qué diferencia práctica hay entre "la foto se procesa en un servidor" y "la foto no sale del dispositivo" para alguien que fotografía plantas en su campo?
-2. ¿Por qué el criterio para elegir float16 se fijó antes de ver la comparación?
-3. Tener dos copias de la regla (Python y JavaScript) es un riesgo. ¿Qué lo hace aceptable acá? ¿Cuándo dejaría de serlo?

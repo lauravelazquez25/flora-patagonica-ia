@@ -2,8 +2,6 @@
 
 PRs 18 a 23 · 11 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Por qué
 
 - Antes de publicar el modelo y la demo en Hugging Face, el código tenía que poder usarse fuera de los notebooks: la misma regla de respuesta en la app web, después en el celular, y en cualquier computadora.
@@ -42,17 +40,3 @@ PRs 18 a 23 · 11 de diciembre de 2026
 
 - Un test que nunca vi fallar no prueba nada: romper el código a propósito muestra si el test lo atrapa.
 - Tener una sola copia de cada función es lo que garantiza que la app responde con la misma regla que se midió en los notebooks.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Paquete instalable y *src layout*:**
-- **Test unitario:**
-- **Integración continua (CI):**
-- **Linter (ruff):**
-
-### Preguntas para reflexionar
-
-1. ¿Qué parte del proyecto te daría más miedo cambiar sin tests? ¿Está cubierta?
-2. ¿Por qué el notebook 02 conserva sus funciones escritas a mano si ya están en el paquete?

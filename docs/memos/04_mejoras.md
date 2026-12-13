@@ -2,8 +2,6 @@
 
 Notebook: [`04_mejoras.ipynb`](../../notebooks/04_mejoras.ipynb) · 10 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Qué hice
 
 Probé dos hipótesis con **experimentos controlados**, cambiando una sola variable a la vez y con la misma semilla:
@@ -39,16 +37,3 @@ Las fotos nuevas se sumaron **solo a entrenamiento**. Validación y prueba no ca
 - **Más datos empeoró el michay las dos veces.** Es un patrón, no ruido, y queda pendiente investigar por qué.
 - **Mirar la prueba antes de tiempo es tentador.** Después del primer experimento miré la prueba: un error de proceso. El ganador se elige solo con validación.
 - La confusión ñire–lenga parece un techo con una sola foto. Eso justifica la opción B.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Experimento controlado (una variable a la vez):**
-- **Por qué validación y prueba no pueden cambiar entre experimentos:**
-- **Costo de la resolución (crece con el cuadrado del lado):**
-
-### Preguntas para reflexionar
-
-1. ¿Cómo pesar la mejora contra el tamaño y la velocidad en el celular?
-2. ¿Por qué más fotos de michay lo empeoran?

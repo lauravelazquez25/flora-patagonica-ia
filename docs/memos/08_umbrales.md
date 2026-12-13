@@ -2,8 +2,6 @@
 
 Notebook: [`09_umbrales.ipynb`](../../notebooks/09_umbrales.ipynb) · 11 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Por qué
 
 - En el [memo 07](07_otra_planta.md) adoptamos el modelo con la clase "otra planta", pero con los umbrales del modelo anterior (0,65 especie, 0,80 grupo). Un modelo nuevo reparte su confianza distinto: los umbrales hay que elegirlos de nuevo.
@@ -66,16 +64,3 @@ Notebook: [`09_umbrales.ipynb`](../../notebooks/09_umbrales.ipynb) · 11 de dici
 - **Precisión vs. detección es un dilema de diseño, no técnico.** Pedir más confianza a la alerta protege a las nativas y cuesta unas 9 de cada 100 invasoras detectadas, que pasan a "no estoy segura" con la invasora en el top-3.
 - **Me equivoqué en una predicción:** esperaba más falsas alarmas con especies nunca vistas que con "otra planta" de validación, y fue al revés (17,5 % vs. 20,1 %). Posibles causas: "otra planta" incluye a propósito especies parecidas a las de la lista, y las muestras son chicas.
 - **Sin umbral propio, la detección ya era 72-75 %:** 1 de cada 4 invasoras no se reconoce por razones que no son el umbral. Queda para investigar.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Precisión vs. detección (*precision* / *recall*):**
-- **Costos de error distintos:**
-- **Por qué no se ajusta mirando el examen:**
-
-### Preguntas para reflexionar
-
-1. ¿Te parece bien el 97 %? ¿Lo cambiarías para una app de educación ambiental? ¿Y para una brigada de control de invasoras?
-2. ¿Podría la app tener dos modos con umbrales distintos?

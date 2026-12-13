@@ -2,8 +2,6 @@
 
 Notebook: [`01_datos.ipynb`](../../notebooks/01_datos.ipynb) · 4 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Qué hice
 
 - Busqué las 15 especies en el catálogo de GBIF y conté cuántas observaciones de iNaturalist con grado de investigación hay en la Patagonia: Argentina y Chile, latitud −56° a −37°.
@@ -36,17 +34,3 @@ Notebook: [`01_datos.ipynb`](../../notebooks/01_datos.ipynb) · 4 de diciembre d
 
 - Las dos invasoras son las especies con **menos** fotos, aunque abundan en el terreno: la gente fotografía lo que le llama la atención, no lo que es común. Los datos de ciencia ciudadana tienen sesgos.
 - La licencia de los datos condiciona el modelo de negocio de la app.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Grado de investigación (iNaturalist):**
-- **Desbalance de clases:**
-- **Conjuntos de entrenamiento, validación y prueba:**
-- **Fuga de datos:**
-
-### Preguntas para reflexionar
-
-1. ¿Qué fotos "raras" encontré al mirar la muestra?
-2. Si casi todas las fotos son de verano y de zonas turísticas, ¿qué le puede pasar a la app en invierno o en plena estepa?

@@ -2,8 +2,6 @@
 
 Notebooks: [`07_fuera_de_lista.ipynb`](../../notebooks/07_fuera_de_lista.ipynb) y [`08_otra_planta.ipynb`](../../notebooks/08_otra_planta.ipynb) · 10 y 11 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## El problema: conjunto cerrado (notebook 07)
 
 El modelo reparte siempre el 100 % de la probabilidad entre sus 15 especies: no tiene la opción "ninguna de estas". Para medirlo, bajamos 40 fotos de cada una de **10 especies que no están en la lista**. Las elegimos difíciles, y la mitad son nativas: chilco, ciprés de la cordillera, laura, maitén, parrilla, mata negra, lupino, dedalera, diente de león y pino oregón. Para estas fotos, la única respuesta correcta es "no estoy segura".
@@ -75,17 +73,3 @@ El modelo reparte siempre el 100 % de la probabilidad entre sus 15 especies: no 
 ### Decisión (2026-12-11)
 
 **Adoptamos el modelo con "otra planta" en la app.** Se activa en el notebook 08 con `USAR_EN_LA_APP = True` (queda copia de la configuración anterior en `config_app_ambas.json`). Próximo paso: reelegir los umbrales en validación para este modelo y pedir más confianza antes de la alerta de invasora.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Conjunto cerrado vs. conjunto abierto:**
-- **Por qué el examen usa especies que el modelo nunca vio, y tampoco sus géneros:**
-- **Atajos (*shortcuts*): color y fondo:**
-
-### Preguntas para reflexionar
-
-1. ¿Qué especie conocida pagó más el costo de la clase nueva? ¿Por qué?
-2. ¿El examen es justo? ¿Qué pasaría con plantas de otra región?
-3. ¿Usaría el modelo nuevo en la app?

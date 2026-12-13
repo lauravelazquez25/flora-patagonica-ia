@@ -2,8 +2,6 @@
 
 Notebook: [`03_evaluacion.ipynb`](../../notebooks/03_evaluacion.ipynb) · 10 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Qué hice
 
 - Medí el modelo base en el conjunto de **prueba**, una sola vez.
@@ -36,17 +34,3 @@ Notebook: [`03_evaluacion.ipynb`](../../notebooks/03_evaluacion.ipynb) · 10 de 
 
 - **El problema no es la cantidad de fotos.** La retama, con la menor cantidad, acierta 88 % porque es distintiva. Fallan las especies **parecidas entre sí**: dos *Nothofagus* y dos *Berberis*.
 - La exactitud global (77,7 %) esconde diferencias enormes entre especies: hay que mirar por clase.
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Precisión vs. sensibilidad:**
-- **Matriz de confusión:**
-- **Cobertura vs. exactitud (umbral):**
-- **Por qué no se decide nada con el conjunto de prueba:**
-
-### Preguntas para reflexionar
-
-1. ¿La validación era un buen termómetro de la prueba?
-2. ¿Le pediría a quien use la app que saque más de una foto?
