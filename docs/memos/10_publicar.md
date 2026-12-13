@@ -2,8 +2,6 @@
 
 Notebook: [`10_publicar.ipynb`](../../notebooks/10_publicar.ipynb) · 11 de diciembre de 2026
 
-> Las secciones de hechos (qué se hizo, decisiones, resultados y aprendizajes) registran lo que pasó en el proyecto. La sección **"Mis notas"** es para completar con mis palabras.
-
 ## Por qué
 
 - El modelo vivía en Drive y la demo duraba lo que una sesión de Colab. Para que otras personas lo usen y lo revisen, hace falta un lugar público y permanente.
@@ -35,17 +33,3 @@ Notebook: [`10_publicar.ipynb`](../../notebooks/10_publicar.ipynb) · 11 de dici
 ## Aprendizajes
 
 _Pendiente._
-
-## Mis notas
-
-### Conceptos involucrados
-
-- **Ficha del modelo (*model card*):**
-- **Licencias de datos vs. licencias de código:**
-- **Fijar versiones (reproducibilidad):**
-
-### Preguntas para reflexionar
-
-1. ¿Qué limitación de la ficha te parece la más importante para alguien que usa la app en el campo?
-2. ¿Qué harías si alguien te escribe que encontró un error grave del modelo con una especie?
-3. ¿Qué cambia entre "la demo funciona" y "la demo responde igual que lo que medí"?
