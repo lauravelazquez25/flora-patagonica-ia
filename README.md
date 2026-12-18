@@ -155,12 +155,26 @@ Todo corre en [Google Colab](https://colab.research.google.com), con los datos e
 
    Antes de subir un notebook, borrá sus salidas (en Colab, menú *Edit → Clear all outputs*). Un test lo verifica, porque las salidas pueden incluir fotos de iNaturalist sin su atribución.
 
+## Cuadernos de estudio
+
+Para entender el proyecto a fondo, la carpeta [`notebooks/estudio/`](notebooks/estudio/) tiene 7 cuadernos que explican las técnicas, las bibliotecas y cada función que usamos. Corren solos en Colab, con una muestra chica de fotos.
+
+| # | Cuaderno | Explica los notebooks | Necesita | Abrir |
+|---|---|---|---|---|
+| [E1](notebooks/estudio/e1_herramientas.ipynb) | Las herramientas: Python, NumPy y pandas | todos |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e1_herramientas.ipynb) |
+| [E2](notebooks/estudio/e2_datos.ipynb) | Conseguir los datos: una API, licencias y una división sin trampas | 01 |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e2_datos.ipynb) |
+| [E3](notebooks/estudio/e3_imagenes.ipynb) | Imágenes como números: tensores, `tf.data` y aumento de datos | 02 |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e3_imagenes.ipynb) |
+| [E4](notebooks/estudio/e4_transfer_learning.ipynb) | Redes convolucionales y transfer learning | 02, 04, 08 | GPU recomendada | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e4_transfer_learning.ipynb) |
+| [E5](notebooks/estudio/e5_evaluacion.ipynb) | Evaluar con honestidad | 03, 04 |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e5_evaluacion.ipynb) |
+| [E6](notebooks/estudio/e6_decidir.ipynb) | Decidir con incertidumbre: umbrales, grupos y plantas desconocidas | 05, 07, 08, 09 |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e6_decidir.ipynb) |
+| [E7](notebooks/estudio/e7_del_modelo_a_la_app.ipynb) | Del modelo a la app: guardar, Gradio, LiteRT y Hugging Face | 06, 10, 11 |  | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lauravelazquez25/flora-patagonica-ia/blob/main/notebooks/estudio/e7_del_modelo_a_la_app.ipynb) |
+
 ## Estructura del repositorio
 
 ```
 ├── data/         lista de especies (no las fotos)
 ├── docs/         plan y memos de cada etapa
-├── notebooks/    un notebook por etapa, explicado paso a paso
+├── notebooks/    un notebook por etapa, explicado paso a paso; estudio/: cuadernos para aprender las técnicas
 ├── src/nativa/   paquete instalable: descarga, datos, entrenamiento, evaluación, regla de respuesta
 ├── tests/        tests con pytest
 ├── app/          prototipo web (Gradio)

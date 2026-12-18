@@ -16,3 +16,6 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+# Muestra y modelo de los cuadernos de estudio (notebooks/estudio/) fuera de Colab
+/estudio/

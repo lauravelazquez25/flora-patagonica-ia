@@ -9,7 +9,7 @@ import pytest
 from nativa.respuesta import GRUPOS
 
 RAIZ = Path(__file__).resolve().parent.parent
-NOTEBOOKS = sorted((RAIZ / 'notebooks').glob('*.ipynb'))
+NOTEBOOKS = sorted((RAIZ / 'notebooks').rglob('*.ipynb'))  # incluye notebooks/estudio/
 
 
 @pytest.mark.parametrize('notebook', NOTEBOOKS, ids=lambda p: p.name)
