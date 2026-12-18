@@ -5,7 +5,7 @@ Los notebooks `01` a `11` **hacen** el proyecto: bajan 10.000 fotos, entrenan du
 Se diferencian en dos cosas:
 
 - **Corren solos.** No necesitan las fotos del proyecto: el cuaderno E2 baja una muestra chica (lenga, ñire, notro y amancay, unas 200 fotos) con las mismas funciones del notebook 01, y los demás la reutilizan. Con `GUARDAR_EN_DRIVE = True` (por defecto), la muestra y el modelo de estudio quedan en `MyDrive/flora-patagonica-ia/estudio`.
-- **Están pensados para estudiar.** Cada sección tiene la idea, la función (qué recibe, qué devuelve) y su uso en el proyecto. Al final hay ejercicios, algunos de código y otros para discutir.
+- **Están pensados para estudiar.** Cada sección tiene la idea, la función (qué recibe, qué devuelve) y su uso en el proyecto. Al final hay ejercicios y preguntas de cierre, algunos de código y otros para discutir.
 
 | # | Cuaderno | Explica los notebooks | Necesita | Abrir |
 |---|---|---|---|---|
@@ -21,4 +21,4 @@ Se diferencian en dos cosas:
 
 **Con la muestra, los números no son los del proyecto.** Cuatro especies y unas decenas de fotos de validación alcanzan para ver cómo funciona cada técnica, pero no para medir: los resultados varían mucho entre corridas. Los cuadernos citan los resultados reales del proyecto donde corresponde.
 
-Antes de subir un cuaderno a GitHub, borrá sus salidas (*Editar → Borrar todas las salidas*): pueden incluir fotos de iNaturalist sin su atribución. Un test lo verifica.
+Antes de subir un cuaderno a GitHub, hay que borrar sus salidas (*Editar → Borrar todas las salidas*): pueden incluir fotos de iNaturalist sin su atribución. Un test lo verifica.
